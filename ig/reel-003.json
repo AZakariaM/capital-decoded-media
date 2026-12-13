@@ -1,0 +1,9 @@
+{"voice": "am_adam", "speed": 1.12, "scenes": [
+{"say": "Human versus A I. Who writes a better cover letter?", "cap": "Human vs AI. Who writes a better cover letter?", "kind": "hook", "data": {"emoji": "⏱️", "lines": ["Human vs AI.", "Who writes a better cover letter?"], "accent": [false, true]}},
+{"say": "The human stares at a blank page. The A I has a full draft in under a minute.", "cap": "The human stares at a blank page. The AI has a full draft in under a minute.", "kind": "compare", "data": {"badLabel": "Human", "bad": "Stuck on a blank page", "goodLabel": "AI", "good": "Full draft in under a minute"}},
+{"say": "Round one goes to the machine. Speed.", "kind": "stamp", "data": {"text": "1 – 0", "sub": "Speed: AI"}},
+{"say": "But read it closely. It's generic. It could be anyone's letter. And it has zero real stories.", "kind": "list", "data": {"at": [0, 6, 11], "items": [{"e": "😐", "l": "Generic"}, {"e": "👥", "l": "Could be anyone's"}, {"e": "📭", "l": "No real stories"}]}},
+{"say": "Round two goes to the human. Substance.", "kind": "stamp", "data": {"text": "1 – 1", "sub": "Substance: Human"}},
+{"say": "The winner? Combine them. Give the A I your real wins, and ask it to keep your voice.", "cap": "The winner? Combine them. Give the AI your real wins, and ask it to keep your voice.", "kind": "type", "data": {"title": "The winning prompt", "text": "Here are 3 things I achieved:\n[your real wins]\nTurn them into a cover letter\nfor [job]. Keep my voice."}},
+{"say": "Human plus A I wins. Follow for more A I at work.", "cap": "Human + AI wins. Follow for more AI at work.", "kind": "cta", "data": {"text": "Human + AI wins.", "button": "Follow"}}
+]}
