@@ -1,0 +1,115 @@
+// Renders a 1080x1920 30fps frame sequence from a timeline JSON (made by build_reel.py).
+// usage: node render_reel.js timeline.json frames_dir
+const { chromium } = require('playwright');
+const fs = require('fs');
+const TL = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+const OUT = process.argv[3];
+const FPS = 30;
+
+const html = `<!doctype html><html><head><style>
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#0B0F1A;font-family:'Inter',sans-serif;color:#F4F6FB}
+#bg{position:absolute;inset:-200px;background-image:linear-gradient(rgba(198,244,50,.06) 2px,transparent 2px),linear-gradient(90deg,rgba(198,244,50,.06) 2px,transparent 2px);background-size:90px 90px}
+#glow{position:absolute;width:1400px;height:1400px;left:-160px;top:200px;border-radius:50%;filter:blur(120px);opacity:.35}
+#bar{position:absolute;left:0;top:0;height:14px;background:#C6F432}
+#stage{position:absolute;left:0;right:0;top:170px;height:1180px;display:flex;align-items:center;justify-content:center;flex-direction:column}
+#cap{position:absolute;left:60px;right:60px;top:1420px;text-align:center;font-weight:900;font-size:74px;line-height:1.15;text-transform:uppercase;letter-spacing:-1px}
+#cap span{display:inline-block;margin:0 18px;transform-origin:center;text-shadow:0 6px 0 rgba(0,0,0,.45)}
+.big{font-weight:900;font-size:132px;line-height:1.02;text-align:center;letter-spacing:-3px;padding:0 50px}
+.lime{color:#C6F432}
+.card{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#151C2E;border:3px solid #2A3550;border-radius:28px}
+.emo{font-family:'Noto Color Emoji'}
+.tag{background:#C6F432;color:#0B0F1A;font-weight:900;font-size:40px;padding:12px 30px;border-radius:60px;text-transform:uppercase;letter-spacing:1px}
+.mono{font-family:'JetBrains Mono',monospace}
+</style></head><body><div id="bg"></div><div id="glow"></div><div id="stage"></div><div id="cap"></div><div id="bar"></div></body></html>`;
+
+const page_js = () => {
+  const TL = window.__TL;
+  const st = document.getElementById('stage'), cap = document.getElementById('cap');
+  const ease = x => 1 - Math.pow(1 - Math.min(Math.max(x, 0), 1), 3);
+  const pop = u => u <= 0 ? 0 : (u < 0.12 ? (u / 0.12) * 1.15 : 1 + 0.15 * Math.exp(-(u - 0.12) * 18) * Math.cos((u - 0.12) * 40));
+  const colors = ['#4F7CFF', '#C6F432', '#FF5C8A', '#00D1B2', '#FFB020', '#9B6BFF'];
+  window.renderAt = t => {
+    const T = TL.total;
+    document.getElementById('bar').style.width = (100 * t / T) + '%';
+    document.getElementById('bg').style.transform = `translate(${-(t * 40) % 90}px, ${-(t * 25) % 90}px)`;
+    let i = TL.scenes.findIndex(s => t < s.start + s.dur); if (i < 0) i = TL.scenes.length - 1;
+    const s = TL.scenes[i], u = t - s.start, d = s.data || {};
+    const g = document.getElementById('glow'); g.style.background = colors[i % colors.length];
+    g.style.transform = `translate(${Math.sin(t * 0.9) * 120}px, ${Math.cos(t * 0.7) * 160}px)`;
+    // camera: punch on scene start + slow push + beat bump
+    const beat = Math.exp(-((t % 0.6) * 14)) * 0.012;
+    const sc = 1 + 0.10 * Math.exp(-u * 9) + 0.025 * u / s.dur + beat;
+    const shake = u < 0.18 ? Math.sin(u * 120) * 10 * (1 - u / 0.18) : 0;
+    st.style.transform = `translate(${shake}px,0) scale(${sc})`;
+    // words timing for this scene
+    const W = s.words, cur = W.findIndex(w => u < w.t + w.d); const ci = cur < 0 ? W.length - 1 : cur;
+    const said = k => u >= W[Math.min(k, W.length - 1)].t;
+    let h = '';
+    if (s.kind === 'hook' || s.kind === 'text') {
+      const lines = d.lines || [s.say];
+      let acc = 0;
+      h = (d.emoji ? `<div class="emo" style="font-size:190px;transform:scale(${pop(u)}) rotate(${Math.sin(t*6)*8}deg)">${d.emoji}</div>` : '') +
+        lines.map((ln, k) => { const at = W[Math.min(acc, W.length - 1)].t; acc += ln.split(/\s+/).length;
+          const p = pop(u - at); const hl = (d.accent || [])[k];
+          return `<div class="big ${hl ? 'lime' : ''}" style="opacity:${p > 0 ? 1 : 0};transform:scale(${p}) translateY(${(1 - ease((u - at) * 6)) * 60}px)">${ln}</div>`; }).join('');
+    } else if (s.kind === 'grid') {
+      const it = d.items, n = it.length, per = Math.max(0.08, (s.dur * 0.75) / n), cols = 3;
+      h = `<div style="display:grid;grid-template-columns:repeat(${cols},300px);gap:24px">` + it.map((x, k) => {
+        const p = pop(u - k * per);
+        return `<div class="card" style="height:${n > 9 ? 190 : 250}px;opacity:${p > 0 ? 1 : 0};transform:scale(${p});${k === Math.floor(u / per) ? 'border-color:#C6F432' : ''}"><div class="emo" style="font-size:96px">${x.e}</div><div style="font-weight:800;font-size:34px;margin-top:10px">${x.l}</div></div>`; }).join('') + '</div>' +
+        (d.title ? `<div class="tag" style="margin-top:50px;transform:scale(${pop(u - 0.2)})">${d.title}</div>` : '');
+    } else if (s.kind === 'list') {
+      const it = d.items, n = it.length;
+      // each item is triggered by its keyword index (k-th item at word index d.at[k]) or evenly
+      const at = k => d.at ? W[Math.min(d.at[k], W.length - 1)].t : k * s.dur / n;
+      let act = 0; for (let k = 0; k < n; k++) if (u >= at(k)) act = k;
+      h = it.map((x, k) => { const on = u >= at(k), a = k === act; const p = pop(u - at(k));
+        return `<div class="card" style="flex-direction:row;justify-content:flex-start;width:${a ? 980 : 820}px;height:${a ? 240 : 150}px;margin:14px 0;padding:0 40px;opacity:${on ? (a ? 1 : .45) : 0};transform:scale(${on ? p : 0});${a ? 'border-color:#C6F432;background:#1B2640' : ''}"><div class="emo" style="font-size:${a ? 130 : 80}px;margin-right:34px">${x.e}</div><div style="font-weight:900;font-size:${a ? 78 : 50}px">${x.l}</div></div>`; }).join('');
+    } else if (s.kind === 'counter') {
+      const v = Math.round(d.from + (d.to - d.from) * ease(u / (s.dur * 0.8)));
+      const jit = u < s.dur * 0.8 ? (Math.random() * 6 - 3) : 0;
+      h = `<div class="big lime" style="font-size:230px;font-variant-numeric:tabular-nums;transform:translateY(${jit}px) scale(${pop(u)})">${(d.prefix || '') + v.toLocaleString('en-US') + (d.suffix || '')}</div><div class="big" style="font-size:80px;margin-top:20px;transform:scale(${pop(u - 0.3)})">${d.label}</div>`;
+    } else if (s.kind === 'clock') {
+      const ang = u * 720;
+      h = `<div style="position:relative;width:440px;height:440px;border-radius:50%;border:16px solid #C6F432;transform:scale(${pop(u)})"><div style="position:absolute;left:204px;top:50px;width:16px;height:170px;background:#F4F6FB;border-radius:8px;transform-origin:8px 170px;transform:rotate(${ang}deg)"></div><div style="position:absolute;left:204px;top:110px;width:16px;height:110px;background:#C6F432;border-radius:8px;transform-origin:8px 110px;transform:rotate(${ang / 12}deg)"></div><div style="position:absolute;left:184px;top:184px;width:40px;height:40px;border-radius:50%;background:#C6F432"></div></div>` +
+        `<div class="big" style="font-size:96px;margin-top:60px;transform:scale(${pop(u - 0.25)})">${d.text}</div>` + (d.emoji ? `<div class="emo" style="font-size:120px;margin-top:20px;opacity:${u > s.dur * 0.5 ? 1 : 0};transform:scale(${pop(u - s.dur * 0.5)})">${d.emoji}</div>` : '');
+    } else if (s.kind === 'stamp') {
+      const k = Math.min(u / 0.15, 1), sc2 = 3 - 2 * k;
+      h = `<div class="big lime" style="font-size:300px;transform:scale(${sc2}) rotate(-6deg);opacity:${k}">${d.text}</div>` + (d.sub ? `<div class="tag" style="margin-top:60px;font-size:54px;transform:scale(${pop(u - 0.35)})">${d.sub}</div>` : '');
+    } else if (s.kind === 'compare') {
+      const half = s.dur * 0.45;
+      const box = (lab, txt, col, at0) => `<div class="card" style="width:900px;padding:36px 40px;margin:20px 0;align-items:flex-start;border-color:${col};opacity:${u >= at0 ? 1 : 0};transform:scale(${pop(u - at0)})"><div class="tag" style="background:${col}">${lab}</div><div class="mono" style="font-size:42px;margin-top:24px;white-space:pre-wrap;line-height:1.35">${txt.slice(0, Math.floor(ease((u - at0) * 1.2) * txt.length))}</div></div>`;
+      h = box(d.badLabel || 'Before', d.bad, '#FF5C8A', 0) + box(d.goodLabel || 'After', d.good, '#C6F432', half);
+    } else if (s.kind === 'type') {
+      const txt = d.text, n = Math.floor(ease(u / (s.dur * 0.85)) * txt.length);
+      h = (d.title ? `<div class="tag" style="margin-bottom:40px;transform:scale(${pop(u)})">${d.title}</div>` : '') + `<div class="card mono" style="width:940px;min-height:420px;padding:44px;align-items:flex-start;justify-content:flex-start;font-size:46px;line-height:1.4;white-space:pre-wrap;text-align:left">${txt.slice(0, n)}<span style="opacity:${Math.floor(t * 3) % 2};color:#C6F432">▌</span></div>`;
+    } else if (s.kind === 'cta') {
+      const pulse = 1 + 0.06 * Math.sin(u * 10);
+      h = `<div class="big" style="font-size:104px;transform:scale(${pop(u)})">${d.text}</div><div class="tag" style="margin-top:70px;font-size:70px;padding:26px 70px;transform:scale(${pop(u - 0.3) * pulse})">${d.button || 'Follow'}</div><div class="emo" style="font-size:130px;margin-top:40px;transform:translateY(${Math.sin(u * 8) * 20}px)">👆</div>`;
+    }
+    st.innerHTML = h;
+    // karaoke captions: a window of 4 words
+    const a0 = Math.floor(ci / 4) * 4;
+    cap.innerHTML = W.slice(a0, a0 + 4).map((w, k) => { const j = a0 + k, on = j === ci, done = u >= w.t;
+      return `<span style="color:${on ? '#C6F432' : (done ? '#F4F6FB' : 'rgba(244,246,251,.35)')};transform:scale(${on ? 1.12 : 1})">${w.w}</span>`; }).join('');
+  };
+};
+
+(async () => {
+  const b = await chromium.launch();
+  const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+  await p.setContent(html);
+  await p.evaluate(tl => { window.__TL = tl; }, TL);
+  await p.evaluate(page_js);
+  await p.evaluate(() => document.fonts.ready);
+  // deterministic random for counter jitter
+  await p.evaluate(() => { let s = 7; Math.random = () => (s = (s * 16807) % 2147483647) / 2147483647; });
+  const N = Math.ceil(TL.total * FPS);
+  for (let f = 0; f < N; f++) {
+    await p.evaluate(t => window.renderAt(t), f / FPS);
+    await p.screenshot({ path: `${OUT}/f${String(f).padStart(5, '0')}.jpg`, type: 'jpeg', quality: 88 });
+  }
+  await b.close();
+  console.log('frames', N);
+})();
