@@ -76,7 +76,8 @@ const page_js = () => {
         `<div class="big" style="font-size:96px;margin-top:60px;transform:scale(${pop(u - 0.25)})">${d.text}</div>` + (d.emoji ? `<div class="emo" style="font-size:120px;margin-top:20px;opacity:${u > s.dur * 0.5 ? 1 : 0};transform:scale(${pop(u - s.dur * 0.5)})">${d.emoji}</div>` : '');
     } else if (s.kind === 'stamp') {
       const k = Math.min(u / 0.15, 1), sc2 = 3 - 2 * k;
-      h = `<div class="big lime" style="font-size:300px;transform:scale(${sc2}) rotate(-6deg);opacity:${k}">${d.text}</div>` + (d.sub ? `<div class="tag" style="margin-top:60px;font-size:54px;transform:scale(${pop(u - 0.35)})">${d.sub}</div>` : '');
+      const fs = Math.min(300, Math.floor(1000 / ([...d.text].length * 0.9)));
+      h = `<div class="big lime" style="font-size:${fs}px;white-space:nowrap;transform:scale(${sc2}) rotate(-6deg);opacity:${k}">${d.text}</div>` + (d.sub ? `<div class="tag" style="margin-top:60px;font-size:54px;transform:scale(${pop(u - 0.35)})">${d.sub}</div>` : '');
     } else if (s.kind === 'compare') {
       const half = s.dur * 0.45;
       const box = (lab, txt, col, at0) => `<div class="card" style="width:900px;padding:36px 40px;margin:20px 0;align-items:flex-start;border-color:${col};opacity:${u >= at0 ? 1 : 0};transform:scale(${pop(u - at0)})"><div class="tag" style="background:${col}">${lab}</div><div class="mono" style="font-size:42px;margin-top:24px;white-space:pre-wrap;line-height:1.35">${txt.slice(0, Math.floor(ease((u - at0) * 1.2) * txt.length))}</div></div>`;

@@ -1,0 +1,10 @@
+{"voice": "am_adam", "speed": 1.12, "scenes": [
+{"say": "Same email. Two versions. Only one gets a yes.", "kind": "hook", "data": {"emoji": "📧", "lines": ["Same email.", "Only one gets a yes."], "accent": [false, true]}},
+{"say": "Before: hey, can I get more time on the report? After: can I send the report Friday instead of Wednesday?", "kind": "compare", "data": {"badLabel": "Before", "bad": "Hey, can I get more time on the report?", "goodLabel": "After", "good": "Can I send the report Friday instead of Wednesday?"}},
+{"say": "The before version has no new date, no reason, and your boss has to do all the thinking.", "kind": "list", "data": {"at": [0, 7, 9], "items": [{"e": "📅", "l": "No new date"}, {"e": "🤷", "l": "No reason"}, {"e": "🧠", "l": "Boss does the thinking"}]}},
+{"say": "Vague emails get a maybe.", "kind": "stamp", "data": {"text": "MAYBE…", "sub": "Vague = slow answer"}},
+{"say": "The fix takes one prompt. Paste your draft and ask this.", "kind": "type", "data": {"title": "The fix prompt", "text": "Rewrite this email to my manager.\nAsk for a new deadline: [date].\nGive one reason.\nUnder 80 words."}},
+{"say": "Now there's a date, a reason, and a simple yes or no question.", "kind": "list", "data": {"at": [0, 6, 8], "items": [{"e": "📅", "l": "A clear new date"}, {"e": "💡", "l": "One real reason"}, {"e": "✅", "l": "Easy yes or no"}]}},
+{"say": "Easy to say yes to.", "kind": "stamp", "data": {"text": "YES ✅", "sub": "Clear = fast answer"}},
+{"say": "Follow for more before and after A I fixes.", "cap": "Follow for more before/after AI fixes.", "kind": "cta", "data": {"text": "New fix every week.", "button": "Follow"}}
+]}
