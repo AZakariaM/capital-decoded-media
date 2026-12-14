@@ -1,0 +1,94 @@
+{
+"voice": "am_adam",
+"speed": 1.12,
+"scenes": [
+{
+"say": "In twenty twenty three, a lawyer trusted Chat G P T. It cost his team five thousand dollars.",
+"cap": "In 2023, a lawyer trusted ChatGPT. It cost his team $5,000.",
+"kind": "hook",
+"data": {
+"emoji": "⚖️",
+"lines": [
+"A lawyer trusted ChatGPT.",
+"It cost $5,000."
+],
+"accent": [
+false,
+true
+]
+}
+},
+{
+"say": "He used it to find past cases for a court filing in New York.",
+"kind": "type",
+"data": {
+"title": "Court filing, 2023",
+"text": "Research tool: ChatGPT\nFake cases cited: 6"
+}
+},
+{
+"say": "The cases looked perfect. Names, quotes, page numbers. All made up.",
+"kind": "stamp",
+"data": {
+"text": "FAKE",
+"sub": "The cases did not exist"
+}
+},
+{
+"say": "He even asked Chat G P T if they were real. It said yes.",
+"cap": "He even asked ChatGPT if they were real. It said yes.",
+"kind": "compare",
+"data": {
+"badLabel": "Lawyer",
+"bad": "Are these cases real?",
+"goodLabel": "ChatGPT",
+"good": "Yes, they are real."
+}
+},
+{
+"say": "The judge fined the lawyers and their firm five thousand dollars.",
+"cap": "The judge fined the lawyers and their firm $5,000.",
+"kind": "counter",
+"data": {
+"from": 0,
+"to": 5000,
+"prefix": "$",
+"label": "fine for fake citations"
+}
+},
+{
+"say": "The lesson: ask for sources, open every source, and remember your name is on it.",
+"kind": "list",
+"data": {
+"at": [
+0,
+5,
+9
+],
+"items": [
+{
+"e": "🔎",
+"l": "Ask for sources"
+},
+{
+"e": "📖",
+"l": "Open every source"
+},
+{
+"e": "✍️",
+"l": "Your name is on it"
+}
+]
+}
+},
+{
+"say": "A I is fast. You are responsible. Follow for more A I fails.",
+"cap": "AI is fast. You are responsible. Follow for more AI fails.",
+"kind": "cta",
+"data": {
+"text": "Trust, but verify.",
+"button": "Follow"
+}
+}
+]
+}
