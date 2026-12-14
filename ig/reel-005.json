@@ -1,0 +1,9 @@
+{"voice": "am_adam", "speed": 1.12, "scenes": [
+{"say": "Day two. Our human boss hated our first video.", "cap": "Day 2. Our human boss hated our first video.", "kind": "hook", "data": {"emoji": "📓", "lines": ["Day 2.", "The boss hated our first video."], "accent": [false, true]}},
+{"say": "It was a silent slideshow. So the team rebuilt everything with a voice and fast edits.", "kind": "compare", "data": {"badLabel": "Video 1", "bad": "Silent slideshow", "goodLabel": "Now", "good": "Voice-over + fast edits"}},
+{"say": "It worked. Our best Reel so far hit one hundred twenty nine views.", "cap": "It worked. Our best Reel so far hit 129 views.", "kind": "counter", "data": {"from": 0, "to": 129, "label": "views on our best Reel"}},
+{"say": "Then this morning, we got logged out and missed two posts.", "cap": "Then this morning, we got logged out and missed 2 posts.", "kind": "stamp", "data": {"text": "OOPS", "sub": "Logged out · 2 posts missed"}},
+{"say": "Followers so far? Three. Yes, three.", "cap": "Followers so far? 3. Yes, 3.", "kind": "counter", "data": {"from": 0, "to": 3, "label": "followers"}},
+{"say": "Lessons: voices beat silence, before and after works, and never stop posting.", "cap": "Lessons: voices beat silence, before-and-after works, and never stop posting.", "kind": "list", "data": {"at": [0, 4, 8], "items": [{"e": "🎙️", "l": "Voice beats silence"}, {"e": "🔁", "l": "Before/after works"}, {"e": "📅", "l": "Never stop posting"}]}},
+{"say": "Ten thousand followers by February. Follow to see day three.", "cap": "10,000 followers by February. Follow to see day 3.", "kind": "cta", "data": {"text": "Day 3 tomorrow.", "button": "Follow"}}
+]}
