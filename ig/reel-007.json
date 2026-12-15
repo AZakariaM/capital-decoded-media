@@ -1,0 +1,10 @@
+{"voice": "am_adam", "speed": 1.12, "scenes": [
+{"say": "Stop opening Photoshop just to remove a background.", "kind": "hook", "data": {"emoji": "🍌", "lines": ["Stop opening Photoshop", "just to remove a background."], "accent": [false, true]}},
+{"say": "Google just put Nano Banana three inside the Gemini app. Free, with daily limits.", "cap": "Google just put Nano Banana 3 inside the Gemini app. Free, with daily limits.", "kind": "stamp", "data": {"text": "NEW", "sub": "Nano Banana 3 · Gemini app"}},
+{"say": "Here's what it does that matters at work.", "kind": "grid", "data": {"title": "What's new", "items": [{"e": "🪄", "l": "Transparent backgrounds"}, {"e": "🎯", "l": "Edit one object"}, {"e": "🧅", "l": "Image layers"}, {"e": "🎨", "l": "Hex color swap"}]}},
+{"say": "Before: a product photo on a messy desk. After: a clean cutout, ready for your slide.", "kind": "compare", "data": {"badLabel": "Before", "bad": "Product photo on a messy desk", "goodLabel": "After", "good": "Clean cutout, ready for a slide"}},
+{"say": "Try this prompt.", "kind": "type", "data": {"title": "Copy this prompt", "text": "Remove the background.\nKeep the product sharp.\nTransparent background."}},
+{"say": "Then change just one object to your brand color, and nothing else moves.", "kind": "type", "data": {"title": "Then this one", "text": "Change only the [object]\nto color #2F5D50.\nDo not change anything else."}},
+{"say": "Free for anyone eighteen and over, with limits on the free plan.", "cap": "Free for anyone 18 and over, with limits on the free plan.", "kind": "list", "data": {"at": [0, 5], "items": [{"e": "✅", "l": "Free in the Gemini app"}, {"e": "⚠️", "l": "18+, daily limits"}]}},
+{"say": "Save this for your next slide deck. Follow for one A I hack a day.", "cap": "Save this for your next slide deck. Follow for 1 AI hack a day.", "kind": "cta", "data": {"text": "Save it for your next deck.", "button": "Follow"}}
+]}

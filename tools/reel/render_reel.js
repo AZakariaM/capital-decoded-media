@@ -54,10 +54,10 @@ const page_js = () => {
           const p = pop(u - at); const hl = (d.accent || [])[k];
           return `<div class="big ${hl ? 'lime' : ''}" style="opacity:${p > 0 ? 1 : 0};transform:scale(${p}) translateY(${(1 - ease((u - at) * 6)) * 60}px)">${ln}</div>`; }).join('');
     } else if (s.kind === 'grid') {
-      const it = d.items, n = it.length, per = Math.max(0.08, (s.dur * 0.75) / n), cols = 3;
-      h = `<div style="display:grid;grid-template-columns:repeat(${cols},300px);gap:24px">` + it.map((x, k) => {
+      const it = d.items, n = it.length, per = Math.max(0.08, (s.dur * 0.75) / n), cols = n <= 4 ? 2 : 3, cw = n <= 4 ? 440 : 300;
+      h = `<div style="display:grid;grid-template-columns:repeat(${cols},${cw}px);gap:24px">` + it.map((x, k) => {
         const p = pop(u - k * per);
-        return `<div class="card" style="height:${n > 9 ? 190 : 250}px;opacity:${p > 0 ? 1 : 0};transform:scale(${p});${k === Math.floor(u / per) ? 'border-color:#C6F432' : ''}"><div class="emo" style="font-size:96px">${x.e}</div><div style="font-weight:800;font-size:34px;margin-top:10px">${x.l}</div></div>`; }).join('') + '</div>' +
+        return `<div class="card" style="height:${n > 9 ? 190 : n <= 4 ? 300 : 250}px;opacity:${p > 0 ? 1 : 0};transform:scale(${p});${k === Math.floor(u / per) ? 'border-color:#C6F432' : ''}"><div class="emo" style="font-size:96px">${x.e}</div><div style="font-weight:800;font-size:34px;margin-top:10px">${x.l}</div></div>`; }).join('') + '</div>' +
         (d.title ? `<div class="tag" style="margin-top:50px;transform:scale(${pop(u - 0.2)})">${d.title}</div>` : '');
     } else if (s.kind === 'list') {
       const it = d.items, n = it.length;
@@ -65,7 +65,7 @@ const page_js = () => {
       const at = k => d.at ? W[Math.min(d.at[k], W.length - 1)].t : k * s.dur / n;
       let act = 0; for (let k = 0; k < n; k++) if (u >= at(k)) act = k;
       h = it.map((x, k) => { const on = u >= at(k), a = k === act; const p = pop(u - at(k));
-        return `<div class="card" style="flex-direction:row;justify-content:flex-start;width:${a ? 980 : 820}px;height:${a ? 240 : 150}px;margin:14px 0;padding:0 40px;opacity:${on ? (a ? 1 : .45) : 0};transform:scale(${on ? p : 0});${a ? 'border-color:#C6F432;background:#1B2640' : ''}"><div class="emo" style="font-size:${a ? 130 : 80}px;margin-right:34px">${x.e}</div><div style="font-weight:900;font-size:${a ? 78 : 50}px">${x.l}</div></div>`; }).join('');
+        return `<div class="card" style="flex-direction:row;justify-content:flex-start;width:${a ? 900 : 780}px;height:${a ? 240 : 150}px;margin:14px 0;padding:0 40px;opacity:${on ? (a ? 1 : .45) : 0};transform:scale(${on ? p : 0});${a ? 'border-color:#C6F432;background:#1B2640' : ''}"><div class="emo" style="font-size:${a ? 130 : 80}px;margin-right:34px">${x.e}</div><div style="font-weight:900;font-size:${a ? 78 : 50}px">${x.l}</div></div>`; }).join('');
     } else if (s.kind === 'counter') {
       const v = Math.round(d.from + (d.to - d.from) * ease(u / (s.dur * 0.8)));
       const jit = u < s.dur * 0.8 ? (Math.random() * 6 - 3) : 0;

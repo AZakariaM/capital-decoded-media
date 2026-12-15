@@ -1,0 +1,10 @@
+{"voice": "am_adam", "speed": 1.12, "scenes": [
+{"say": "Paste your website. Get a full ad campaign. Free.", "kind": "hook", "data": {"emoji": "🎯", "lines": ["Paste your website.", "Get an ad campaign."], "accent": [false, true]}},
+{"say": "It's called Pomelli. A free experiment from Google Labs.", "kind": "stamp", "data": {"text": "FREE", "sub": "Pomelli · Google Labs"}},
+{"say": "Step one. Paste your website address.", "kind": "type", "data": {"title": "Step 1", "text": "Paste your website URL"}},
+{"say": "Step two. It reads your site and builds your Business D N A: your tone, colors, fonts and images.", "cap": "Step 2. It reads your site and builds your Business DNA: your tone, colors, fonts and images.", "kind": "grid", "data": {"title": "Your Business DNA", "items": [{"e": "🗣️", "l": "Tone of voice"}, {"e": "🎨", "l": "Colors"}, {"e": "🔤", "l": "Fonts"}, {"e": "🖼️", "l": "Images"}]}},
+{"say": "Step three. It suggests campaign ideas and makes on brand ads you can edit.", "cap": "Step 3. It suggests campaign ideas and makes on-brand ads you can edit.", "kind": "list", "data": {"at": [0, 5, 9], "items": [{"e": "💡", "l": "Campaign ideas"}, {"e": "📣", "l": "On-brand ads"}, {"e": "✏️", "l": "Edit and download"}]}},
+{"say": "No designer brief. No blank canvas.", "kind": "compare", "data": {"badLabel": "Before", "bad": "Brief a designer, wait days", "goodLabel": "Pomelli", "good": "Ideas from your own website"}},
+{"say": "The catch: English only, and only in some countries for now.", "kind": "list", "data": {"at": [0, 2, 5], "items": [{"e": "⚠️", "l": "The catch"}, {"e": "🇺🇸", "l": "English only"}, {"e": "🌍", "l": "Select countries"}]}},
+{"say": "Save this for your next launch. Follow for more free A I tools.", "cap": "Save this for your next launch. Follow for more free AI tools.", "kind": "cta", "data": {"text": "Free tools, every week.", "button": "Follow"}}
+]}
