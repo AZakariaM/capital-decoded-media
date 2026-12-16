@@ -1,0 +1,22 @@
+# Idea backlog (from Instagram research, 16 Dec 2026, Hermoso search, last 30 days)
+
+## What works in the niche (observed)
+- "Comment KEYWORD" CTA drives huge comment counts (mavgpt 51.7k plays / 6.5k comments; sabrina_ramonov 124k / 5.9k; excelbychris 66k / 2.2k). We answer with a PUBLIC comment reply (never a DM).
+- Very short Reels can win: aiwithsanchit 6.9 s -> 25k plays; englishwitharthibaskar 7.7 s -> 11k plays.
+- "Which AI for which job" lists: rathnakumar.u 2020 vs 2026 grid, 13.6 s -> 149k plays.
+- Excel + AI: Ctrl+E Flash Fill 21.8 s -> 35k plays; PDF table -> Excel; plain English -> formula.
+- ChatGPT vs Claude comparisons: 30-39k plays (we only show what we can verify).
+
+## 10 ideas, our own versions (animated, 7-10 s, results must be real)
+1. [Before/After] Excel Ctrl+E Flash Fill: messy "jane DOE" column -> "Jane Doe" from one example. (Verify on Microsoft support page.)
+2. [Prompt=Result] Plain English -> Excel formula: "Total sales for West in column C" -> =SUMIFS(C:C,B:B,"West"). Run it ourselves.
+3. [Prompt=Result] "Ask me 5 questions before you answer." Show the real questions Claude asks for a vague task.
+4. [Before/After] PDF/pasted table text -> clean table with columns. Real output.
+5. [Prompt=Result] "Play a tough interviewer for [job]. One question at a time." Show the real first question.
+6. [Before/After] Wall-of-text meeting notes -> 3 rows Owner / Task / Date. Real output.
+7. [Grid] "Which AI for which job, 2026": only tools whose feature we verified; label as our picks.
+8. [Prompt=Result] One line that cuts made-up answers: "If you are not sure, say I don't know." Show before/after on a trick question we actually ran.
+9. [AI Fail] Chevrolet dealer chatbot "agreed" to sell a Tahoe for $1 (Dec 2023). Verify with 2 serious outlets before use.
+10. [Prompt=Result] "Rewrite this so a 10-year-old gets it" on a real jargon sentence.
+
+Caption CTA test: "Comment PROMPT and I'll reply with the full prompt." Then reply publicly with it.
