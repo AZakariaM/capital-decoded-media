@@ -21,6 +21,18 @@ body{width:1080px;height:1920px;overflow:hidden;background:#0B0F1A;font-family:'
 .emo{font-family:'Noto Color Emoji'}
 .tag{background:#C6F432;color:#0B0F1A;font-weight:900;font-size:40px;padding:12px 30px;border-radius:60px;text-transform:uppercase;letter-spacing:1px}
 .mono{font-family:'JetBrains Mono',monospace}
+.phone{width:940px;height:1120px;background:#F7F7F8;border-radius:48px;border:10px solid #1F2430;overflow:hidden;display:flex;flex-direction:column;color:#16181D;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.ph-top{height:120px;display:flex;align-items:center;padding:0 40px;background:#FFF;border-bottom:2px solid #E4E6EB;font-weight:800;font-size:38px}
+.ph-av{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#4F7CFF,#9B6BFF);margin-right:22px}
+.ph-msgs{flex:1;padding:36px;display:flex;flex-direction:column;justify-content:flex-end;gap:28px;overflow:hidden}
+.b-user{align-self:flex-end;max-width:800px;background:#2F6BFF;color:#FFF;border-radius:40px 40px 10px 40px;padding:30px 38px;font-size:50px;line-height:1.35;font-weight:600;white-space:pre-wrap}
+.b-ai{align-self:flex-start;max-width:840px;background:#FFF;border:2px solid #E4E6EB;border-radius:40px 40px 40px 10px;padding:32px 38px;font-size:50px;line-height:1.4;white-space:pre-wrap}
+.b-ai code{display:block;font-family:'JetBrains Mono',monospace;background:#0B0F1A;color:#C6F432;border-radius:18px;padding:26px 28px;margin:6px 0 16px;font-size:46px;white-space:pre-wrap}
+.ph-in{min-height:170px;display:flex;align-items:center;padding:0 28px;background:#FFF;border-top:2px solid #E4E6EB}
+.ph-box{flex:1;min-height:96px;border:2px solid #D5D8DF;border-radius:48px;padding:20px 30px;font-size:42px;line-height:1.3;color:#16181D;white-space:pre-wrap;overflow:hidden;max-height:180px}
+.ph-send{width:96px;height:96px;border-radius:50%;background:#2F6BFF;margin-left:20px;display:flex;align-items:center;justify-content:center;color:#FFF;font-size:50px;font-weight:900}
+.dots span{display:inline-block;width:18px;height:18px;border-radius:50%;background:#9AA0AE;margin:0 6px}
+
 </style></head><body><div id="bg"></div><div id="glow"></div><div id="stage"></div><div id="cap"></div><div id="bar"></div></body></html>`;
 
 const page_js = () => {
@@ -39,8 +51,9 @@ const page_js = () => {
     g.style.transform = `translate(${Math.sin(t * 0.9) * 120}px, ${Math.cos(t * 0.7) * 160}px)`;
     // camera: punch on scene start + slow push + beat bump
     const beat = Math.exp(-((t % 0.6) * 14)) * 0.012;
-    const sc = 1 + 0.10 * Math.exp(-u * 9) + 0.025 * u / s.dur + beat;
-    const shake = u < 0.18 ? Math.sin(u * 120) * 10 * (1 - u / 0.18) : 0;
+    const chat = s.kind === 'chat';
+    const sc = chat ? 1 + 0.02 * u / s.dur : 1 + 0.10 * Math.exp(-u * 9) + 0.025 * u / s.dur + beat;
+    const shake = !chat && u < 0.18 ? Math.sin(u * 120) * 10 * (1 - u / 0.18) : 0;
     st.style.transform = `translate(${shake}px,0) scale(${sc})`;
     // words timing for this scene
     const W = s.words, cur = W.findIndex(w => u < w.t + w.d); const ci = cur < 0 ? W.length - 1 : cur;
@@ -85,6 +98,32 @@ const page_js = () => {
     } else if (s.kind === 'type') {
       const txt = d.text, n = Math.floor(ease(u / (s.dur * 0.85)) * txt.length);
       h = (d.title ? `<div class="tag" style="margin-bottom:40px;transform:scale(${pop(u)})">${d.title}</div>` : '') + `<div class="card mono" style="width:940px;min-height:420px;padding:44px;align-items:flex-start;justify-content:flex-start;font-size:46px;line-height:1.4;white-space:pre-wrap;text-align:left">${txt.slice(0, n)}<span style="opacity:${Math.floor(t * 3) % 2};color:#C6F432">▌</span></div>`;
+    } else if (s.kind === 'chat') {
+      // realistic chat demo. d: {title, app, prompt, answer, phase:'ask'|'answer'}
+      const esc = x => x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+      const fmt = x => esc(x).replace(/`([^`]+)`/g, '<code>$1</code>');
+      let msgs = '', box = '', sendSc = 1;
+      if (d.phase === 'ask') {
+        const p = ease(u / (s.dur * 0.7)), n = Math.floor(p * d.prompt.length);
+        const sent = u > s.dur * 0.8;
+        box = sent ? '<span style="color:#9AA0AE">Message</span>' : esc(d.prompt.slice(0, n)) + `<span style="opacity:${Math.floor(t * 3) % 2};color:#2F6BFF">|</span>`;
+        sendSc = u > s.dur * 0.7 && !sent ? 1 + 0.15 * Math.sin((u - s.dur * 0.7) * 30) : 1;
+        if (sent) msgs = `<div class="b-user" style="transform:scale(${pop(u - s.dur * 0.8)});transform-origin:right bottom">${esc(d.prompt)}</div>`;
+      } else {
+        msgs = `<div class="b-user">${esc(d.prompt)}</div>`;
+        const t0 = 0.35;
+        if (u < t0) msgs += `<div class="b-ai dots">${[0,1,2].map(k => `<span style="transform:translateY(${Math.sin(u * 14 - k) * 8}px)"></span>`).join('')}</div>`;
+        else {
+          const toks = d.answer.split(/(\s+)/), n = Math.ceil(ease((u - t0) / (s.dur * 0.6)) * toks.length);
+          let part = toks.slice(0, n).join('');
+          if ((part.match(/`/g) || []).length % 2) part += '`';
+          msgs += `<div class="b-ai">${fmt(part)}</div>`;
+        }
+        box = '<span style="color:#9AA0AE">Message</span>';
+      }
+      h = (d.title ? `<div class="tag" style="margin-bottom:34px">${d.title}</div>` : '') +
+        `<div class="phone"><div class="ph-top"><div class="ph-av"></div>${d.app || 'AI Assistant'}</div><div class="ph-msgs">${msgs}</div>` +
+        `<div class="ph-in"><div class="ph-box">${box}</div><div class="ph-send" style="transform:scale(${sendSc})">↑</div></div></div>`;
     } else if (s.kind === 'cta') {
       const pulse = 1 + 0.06 * Math.sin(u * 10);
       h = `<div class="big" style="font-size:104px;transform:scale(${pop(u)})">${d.text}</div><div class="tag" style="margin-top:70px;font-size:70px;padding:26px 70px;transform:scale(${pop(u - 0.3) * pulse})">${d.button || 'Follow'}</div><div class="emo" style="font-size:130px;margin-top:40px;transform:translateY(${Math.sin(u * 8) * 20}px)">👆</div>`;
