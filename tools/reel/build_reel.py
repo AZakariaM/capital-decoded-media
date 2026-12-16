@@ -55,7 +55,7 @@ def main(script_path, out_path):
     lead = 0.15
     voice_parts, scenes, t = [np.zeros(int(lead * SR))], [], lead
     for sc in S["scenes"]:
-        a, sr = k.create(sc["say"], voice=S.get("voice", "am_adam"), speed=S.get("speed", 1.12), lang="en-us")
+        a, sr = k.create(sc["say"], voice=S.get("voice", "am_adam"), speed=S.get("speed", 1.12), lang="en-gb" if S.get("voice", "am_adam")[0] == "b" else "en-us")
         a = np.asarray(a, dtype=np.float32)
         # trim leading/trailing silence
         idx = np.where(np.abs(a) > 0.01)[0]
