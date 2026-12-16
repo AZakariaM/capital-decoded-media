@@ -31,6 +31,16 @@ body{width:1080px;height:1920px;overflow:hidden;background:#0B0F1A;font-family:'
 .ph-in{min-height:170px;display:flex;align-items:center;padding:0 28px;background:#FFF;border-top:2px solid #E4E6EB}
 .ph-box{flex:1;min-height:96px;border:2px solid #D5D8DF;border-radius:48px;padding:20px 30px;font-size:42px;line-height:1.3;color:#16181D;white-space:pre-wrap;overflow:hidden;max-height:180px}
 .ph-send{width:96px;height:96px;border-radius:50%;background:#2F6BFF;margin-left:20px;display:flex;align-items:center;justify-content:center;color:#FFF;font-size:50px;font-weight:900}
+.desk{position:relative;width:960px;height:1000px}
+.mon{position:absolute;left:50px;top:110px;width:860px;height:560px;background:#1F2430;border-radius:28px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.scr{width:100%;height:100%;background:#FFF;border-radius:12px;overflow:hidden;display:grid;grid-template-columns:1.3fr 1fr;grid-auto-rows:1fr}
+.cell{border:1px solid #DDE1E7;font-family:'JetBrains Mono',monospace;font-size:44px;color:#16181D;display:flex;align-items:center;justify-content:center}
+.cell.h{background:#E8F5E9;font-weight:800}
+.tbl{position:absolute;left:60px;top:700px;width:840px;height:40px;background:#3A2E25;border-radius:20px}
+.pc{position:absolute;left:360px;top:750px;font-size:240px;font-family:'Noto Color Emoji'}
+.clk{position:absolute;right:0;top:0;background:#151C2E;border:3px solid #2A3550;border-radius:24px;padding:14px 28px;font-weight:900;font-size:64px;font-variant-numeric:tabular-nums}
+.notif{position:absolute;left:60px;right:60px;top:40px;background:rgba(255,255,255,.97);color:#16181D;border-radius:40px;padding:34px 40px;display:flex;align-items:center;gap:28px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.notif .ic{width:110px;height:110px;border-radius:26px;background:#FF5C8A;display:flex;align-items:center;justify-content:center;font-size:66px;font-family:'Noto Color Emoji';flex:none}
 .dots span{display:inline-block;width:18px;height:18px;border-radius:50%;background:#9AA0AE;margin:0 6px}
 
 </style></head><body><div id="bg"></div><div id="glow"></div><div id="stage"></div><div id="cap"></div><div id="bar"></div></body></html>`;
@@ -98,6 +108,27 @@ const page_js = () => {
     } else if (s.kind === 'type') {
       const txt = d.text, n = Math.floor(ease(u / (s.dur * 0.85)) * txt.length);
       h = (d.title ? `<div class="tag" style="margin-bottom:40px;transform:scale(${pop(u)})">${d.title}</div>` : '') + `<div class="card mono" style="width:940px;min-height:420px;padding:44px;align-items:flex-start;justify-content:flex-start;font-size:46px;line-height:1.4;white-space:pre-wrap;text-align:left">${txt.slice(0, n)}<span style="opacity:${Math.floor(t * 3) % 2};color:#C6F432">▌</span></div>`;
+    } else if (s.kind === 'desk' || s.kind === 'notify' || s.kind === 'win') {
+      // story scenes around one character at a desk. d: {time, cells:[16], bad:index, mood, from, text, value, label, home}
+      const cells = d.cells || ['Region','Sales','West','1,200','East','950','West','800','West total','#VALUE!'];
+      const win = s.kind === 'win';
+      const scr = cells.map((c, k) => {
+        const bad = c.startsWith('#'), flash = bad && Math.floor(t * 4) % 2;
+        const res = win && k === (d.cell ?? 9);
+        const txt = res ? (u > 0.25 ? d.value : '') : c;
+        return `<div class="cell ${k < 2 ? 'h' : ''}" style="${bad && !win ? `background:${flash ? '#FFD6DF' : '#FFF'};color:#D7263D;font-weight:900` : ''}${res ? `background:#C6F432;font-weight:900;transform:scale(${pop(u - 0.25)})` : ''}">${txt}</div>`; }).join('');
+      const mood = win ? (u > 0.4 ? '🥳' : '😮') : (d.mood || '😩');
+      const bob = Math.sin(t * 5) * 8;
+      const drops = (!win && s.kind === 'desk') ? [0, 1].map(k => { const y = ((u * 260 + k * 130) % 260); return `<div class="emo" style="position:absolute;left:${560 + k * 50}px;top:${760 + y}px;font-size:64px;opacity:${1 - y / 260}">💧</div>`; }).join('') : '';
+      const desk = `<div class="desk" style="${s.kind === 'notify' ? 'filter:brightness(.45) blur(2px)' : ''}"><div class="clk" style="${!win ? `color:${Math.floor(t * 2) % 2 ? '#FF5C8A' : '#F4F6FB'}` : 'color:#C6F432'}">${d.time || '6:00 PM'}</div>` +
+        `<div class="mon" style="transform:translateY(${s.kind === 'desk' ? (1 - ease(u * 4)) * 80 : 0}px)"><div class="scr">${scr}</div></div><div class="tbl"></div>` +
+        `<div class="pc" style="transform:translateY(${bob}px) scale(${win ? pop(u) : 1})">${mood}</div>${drops}` +
+        (win && u > 0.4 ? [...'🎉✨💚✨🎉'].map((e, k) => `<div class="emo" style="position:absolute;left:${80 + k * 190}px;top:${-40 + ease((u - 0.4) * 2) * (300 + (k % 2) * 120)}px;font-size:90px;transform:rotate(${u * 200 * (k % 2 ? 1 : -1)}deg)">${e}</div>`).join('') : '') + '</div>';
+      h = desk;
+      if (s.kind === 'notify') {
+        const y = (1 - ease(u * 5)) * -400, shk = u > 0.2 && u < 0.6 ? Math.sin(u * 90) * 14 : 0;
+        h = `<div style="position:relative">${desk}<div class="notif" style="transform:translate(${shk}px,${y}px)"><div class="ic">${d.icon || '💬'}</div><div><div style="font-weight:900;font-size:40px">${d.from || 'Boss'}</div><div style="font-size:46px;line-height:1.25;margin-top:6px">${d.text}</div></div></div></div>`;
+      }
     } else if (s.kind === 'chat') {
       // realistic chat demo. d: {title, app, prompt, answer, phase:'ask'|'answer'}
       const esc = x => x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
