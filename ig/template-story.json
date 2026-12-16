@@ -1,0 +1,61 @@
+{
+ "voice": "am_fenrir",
+ "speed": 1.1,
+ "prompt": "Write an Excel formula: total of column B where column A says \"West\". Explain it in one line.",
+ "scenes": [
+  {
+   "say": "Six PM. Sam is still stuck on one Excel formula.",
+   "cap": "6 PM. Sam is still stuck on one Excel formula.",
+   "kind": "desk",
+   "data": {
+    "time": "6:00 PM"
+   }
+  },
+  {
+   "say": "Then his boss texts.",
+   "kind": "notify",
+   "data": {
+    "time": "6:01 PM",
+    "from": "Boss",
+    "text": "Need the West total. 5 min.",
+    "icon": "💬"
+   }
+  },
+  {
+   "say": "So Sam just asks A I.",
+   "cap": "So Sam just asks AI.",
+   "kind": "chat",
+   "data": {
+    "title": "Day 1/30 · AI at work",
+    "phase": "ask",
+    "prompt": "Excel formula: total of column B where column A says \"West\"."
+   }
+  },
+  {
+   "say": "One line in. Working formula out.",
+   "kind": "chat",
+   "data": {
+    "title": "Day 1/30 · AI at work",
+    "phase": "answer",
+    "prompt": "Excel formula: total of column B where column A says \"West\".",
+    "answer": "`=SUMIFS(B:B, A:A, \"West\")`\nAdds every value in B where A is West."
+   }
+  },
+  {
+   "say": "Sent. Sam goes home on time.",
+   "kind": "win",
+   "data": {
+    "time": "6:03 PM",
+    "value": "2,000"
+   }
+  },
+  {
+   "say": "Follow for day two.",
+   "kind": "cta",
+   "data": {
+    "text": "Day 2 tomorrow.",
+    "button": "Follow"
+   }
+  }
+ ]
+}
