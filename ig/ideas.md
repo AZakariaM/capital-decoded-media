@@ -10,7 +10,7 @@
 ## 10 ideas, our own versions (animated, 7-10 s, results must be real)
 1. [Before/After] Excel Ctrl+E Flash Fill: messy "jane DOE" column -> "Jane Doe" from one example. (Verify on Microsoft support page.)
 2. [Prompt=Result] Plain English -> Excel formula: "Total sales for West in column C" -> =SUMIFS(C:C,B:B,"West"). Run it ourselves.
-3. [Prompt=Result] "Ask me 5 questions before you answer." Show the real questions Claude asks for a vague task.
+3. [fait : reel-012] [Prompt=Result] "Ask me 5 questions before you answer." Show the real questions Claude asks for a vague task.
 4. [Before/After] PDF/pasted table text -> clean table with columns. Real output.
 5. [Prompt=Result] "Play a tough interviewer for [job]. One question at a time." Show the real first question.
 6. [Before/After] Wall-of-text meeting notes -> 3 rows Owner / Task / Date. Real output.
