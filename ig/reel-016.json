@@ -1,0 +1,51 @@
+{
+ "voice": "af_heart",
+ "speed": 1.1,
+ "style": "kinetic",
+ "scenes": [
+  {
+   "say": "One wrong fact in Google's A I ad.",
+   "cap": "One wrong fact in Google's AI ad.",
+   "kind": "hook",
+   "data": {
+    "emoji": "🔭",
+    "lines": [
+     "One wrong fact",
+     "in Google's AI ad."
+    ],
+    "accent": [
+     false,
+     true
+    ]
+   }
+  },
+  {
+   "say": "It credited the wrong telescope.",
+   "kind": "compare",
+   "data": {
+    "badLabel": "The claim",
+    "bad": "Webb took the first exoplanet photo.",
+    "goodLabel": "The fact",
+    "good": "First one: 2004, another telescope."
+   }
+  },
+  {
+   "say": "Alphabet lost about a hundred billion in value.",
+   "cap": "Alphabet lost about $100B in value.",
+   "kind": "stamp",
+   "data": {
+    "text": "-$100B",
+    "sub": "Alphabet, Feb 2023"
+   }
+  },
+  {
+   "say": "Check A I facts before you post.",
+   "cap": "Check AI facts before you post.",
+   "kind": "cta",
+   "data": {
+    "text": "Check before you post.",
+    "button": "Follow"
+   }
+  }
+ ]
+}

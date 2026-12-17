@@ -1,0 +1,39 @@
+{
+ "voice": "am_michael",
+ "speed": 1.1,
+ "style": "kinetic",
+ "scenes": [
+  {
+   "say": "Chatbot agreed: a new S U V for one dollar.",
+   "cap": "Chatbot agreed: a new SUV for $1.",
+   "kind": "hook",
+   "data": {
+    "emoji": "🚗",
+    "lines": [
+     "A dealer's chatbot",
+     "agreed to a $1 SUV."
+    ],
+    "accent": [
+     false,
+     true
+    ]
+   }
+  },
+  {
+   "say": "Pranksters tricked it. The screenshots went viral.",
+   "kind": "stamp",
+   "data": {
+    "text": "$1",
+    "sub": "Chevy dealer, 2023"
+   }
+  },
+  {
+   "say": "Give your bot limits before it goes live.",
+   "kind": "cta",
+   "data": {
+    "text": "Give your bot limits.",
+    "button": "Follow"
+   }
+  }
+ ]
+}

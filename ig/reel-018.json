@@ -1,0 +1,36 @@
+{
+ "voice": "bm_george",
+ "speed": 1.1,
+ "style": "chat",
+ "prompt": "Rewrite this so a 10-year-old gets it, in one sentence: [paste your text]",
+ "scenes": [
+  {
+   "say": "Corporate jargon? Translate it for humans.",
+   "kind": "chat",
+   "data": {
+    "title": "Day 4/30 · AI at work",
+    "phase": "ask",
+    "prompt": "Rewrite so a 10-year-old gets it: \"Align stakeholders on Q1 deliverables.\""
+   }
+  },
+  {
+   "say": "Now anyone on the team gets it.",
+   "kind": "chat",
+   "data": {
+    "title": "Day 4/30 · AI at work",
+    "phase": "answer",
+    "prompt": "Rewrite so a 10-year-old gets it: \"Align stakeholders on Q1 deliverables.\"",
+    "answer": "Get everyone who cares about this project to agree on what we'll finish by March."
+   }
+  },
+  {
+   "say": "Comment prompt for the full one.",
+   "cap": "Comment PROMPT for the full one.",
+   "kind": "cta",
+   "data": {
+    "text": "Comment PROMPT",
+    "button": "Follow"
+   }
+  }
+ ]
+}

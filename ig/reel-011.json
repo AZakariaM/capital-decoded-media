@@ -1,0 +1,72 @@
+{
+ "voice": "am_fenrir",
+ "speed": 1.1,
+ "style": "story",
+ "prompt": "Write an Excel formula that counts the work days between the start date in A2 and the end date in B2, without weekends. Explain it in one line.",
+ "scenes": [
+  {
+   "say": "Five PM. Sam's work day formula keeps failing.",
+   "cap": "5 PM. Sam's work-day formula keeps failing.",
+   "kind": "desk",
+   "data": {
+    "time": "5:00 PM",
+    "cells": [
+     "Start",
+     "End",
+     "Dec 1",
+     "Dec 31",
+     "Work days",
+     "#NAME?"
+    ],
+    "mood": "😩"
+   }
+  },
+  {
+   "say": "So Sam asks A I.",
+   "cap": "So Sam asks AI.",
+   "kind": "chat",
+   "data": {
+    "title": "Day 2/30 · AI at work",
+    "phase": "ask",
+    "prompt": "Excel formula: work days between A2 and B2, no weekends."
+   }
+  },
+  {
+   "say": "One formula. No weekends.",
+   "kind": "chat",
+   "data": {
+    "title": "Day 2/30 · AI at work",
+    "phase": "answer",
+    "prompt": "Excel formula: work days between A2 and B2, no weekends.",
+    "answer": "`=NETWORKDAYS(A2, B2)`\nCounts Monday to Friday. Add holidays as a 3rd input."
+   }
+  },
+  {
+   "say": "Twenty-three work days. Done.",
+   "cap": "23 work days. Done.",
+   "kind": "win",
+   "data": {
+    "time": "5:01 PM",
+    "cells": [
+     "Start",
+     "End",
+     "Dec 1",
+     "Dec 31",
+     "Work days",
+     "#NAME?"
+    ],
+    "cell": 5,
+    "value": "23"
+   }
+  },
+  {
+   "say": "Follow for day three.",
+   "cap": "Follow for day 3.",
+   "kind": "cta",
+   "data": {
+    "text": "Day 3 tomorrow.",
+    "button": "Follow"
+   }
+  }
+ ]
+}

@@ -3,10 +3,12 @@
 usage: python3 build_reel.py script.json out.mp4
 script.json = {"voice": "am_adam", "speed": 1.12,
                "scenes": [{"say": "...", "cap": "optional caption text", "kind": "hook|text|grid|list|counter|clock|stamp|compare|type|cta", "data": {...}}]}
-Needs: pip install kokoro-onnx soundfile ; Kokoro model files in $KOKORO_DIR (downloaded if missing).
+Needs: pip install kokoro-onnx ; Kokoro model files in $KOKORO_DIR (downloaded if missing).
+Frames: render_reel.js (Node + Playwright Chromium) by default; REEL_RENDERER=pil uses render_pil.py (Pillow only),
+which is also picked automatically when Playwright's Chromium is missing.
 """
-import json, os, subprocess, sys, tempfile, urllib.request
-import numpy as np, soundfile as sf
+import json, os, subprocess, sys, tempfile, urllib.request, wave, glob
+import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 KDIR = os.environ.get("KOKORO_DIR", os.path.expanduser("~/.cache/kokoro"))
@@ -22,6 +24,19 @@ def model():
             urllib.request.urlretrieve(f"https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/{f}", p)
     from kokoro_onnx import Kokoro
     return Kokoro(os.path.join(KDIR, "kokoro-v1.0.onnx"), os.path.join(KDIR, "voices-v1.0.bin"))
+
+
+def write_wav(path, x):
+    pcm = (np.clip(x, -1, 1) * 32767).astype("<i2")
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
+
+
+def renderer():
+    r = os.environ.get("REEL_RENDERER")
+    if r: return r
+    have = glob.glob(os.path.expanduser("~/.cache/ms-playwright/chromium*"))
+    return "node" if have else "pil"
 
 
 def sfx_whoosh(n):
@@ -84,10 +99,11 @@ def main(script_path, out_path):
     mix = mix / max(1e-6, np.abs(mix).max()) * 0.92
 
     work = tempfile.mkdtemp()
-    sf.write(f"{work}/audio.wav", mix, SR)
+    write_wav(f"{work}/audio.wav", mix)
     json.dump({"total": total, "scenes": scenes}, open(f"{work}/timeline.json", "w"))
     os.makedirs(f"{work}/frames")
-    subprocess.run(["node", os.path.join(HERE, "render_reel.js"), f"{work}/timeline.json", f"{work}/frames"], check=True)
+    cmd = ["node", os.path.join(HERE, "render_reel.js")] if renderer() == "node" else [sys.executable, os.path.join(HERE, "render_pil.py")]
+    subprocess.run(cmd + [f"{work}/timeline.json", f"{work}/frames"], check=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "30", "-i", f"{work}/frames/f%05d.jpg", "-i", f"{work}/audio.wav",
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
                     "-shortest", "-movflags", "+faststart", out_path], check=True)

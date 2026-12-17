@@ -1,0 +1,72 @@
+{
+ "voice": "am_michael",
+ "speed": 1.1,
+ "style": "story",
+ "prompt": "Write a short, polite reminder to a client whose invoice is 7 days late. Keep it friendly, ask for a payment date, under 40 words.",
+ "scenes": [
+  {
+   "say": "Nine AM. An invoice is a week late.",
+   "cap": "9 AM. An invoice is a week late.",
+   "kind": "desk",
+   "data": {
+    "time": "9:00 AM",
+    "cells": [
+     "Invoice",
+     "Status",
+     "INV-1041",
+     "Paid",
+     "INV-1042",
+     "#7 DAYS LATE"
+    ],
+    "mood": "😬"
+   }
+  },
+  {
+   "say": "Sam asks A I for the email.",
+   "cap": "Sam asks AI for the email.",
+   "kind": "chat",
+   "data": {
+    "title": "Day 4/30 · AI at work",
+    "phase": "ask",
+    "prompt": "Polite reminder: invoice 1042 is 7 days late. Keep the client happy."
+   }
+  },
+  {
+   "say": "Short, polite, and it asks for a date.",
+   "kind": "chat",
+   "data": {
+    "title": "Day 4/30 · AI at work",
+    "phase": "answer",
+    "prompt": "Polite reminder: invoice 1042 is 7 days late. Keep the client happy.",
+    "answer": "Hi Dana, a quick reminder that invoice 1042 is now a week overdue. Could you share a payment date? Thanks!"
+   }
+  },
+  {
+   "say": "Sent in two minutes.",
+   "cap": "Sent in 2 minutes.",
+   "kind": "win",
+   "data": {
+    "time": "9:02 AM",
+    "cells": [
+     "Invoice",
+     "Status",
+     "INV-1041",
+     "Paid",
+     "INV-1042",
+     "#7 DAYS LATE"
+    ],
+    "cell": 5,
+    "value": "Sent"
+   }
+  },
+  {
+   "say": "Follow for day five.",
+   "cap": "Follow for day 5.",
+   "kind": "cta",
+   "data": {
+    "text": "Day 5 tomorrow.",
+    "button": "Follow"
+   }
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "voice": "am_fenrir",
+ "speed": 1.1,
+ "style": "chat",
+ "prompt": "Play a tough interviewer for a [job] role. Ask me one question at a time, wait for my answer, then tell me how to make it stronger.",
+ "scenes": [
+  {
+   "say": "Practice the interview before the interview.",
+   "kind": "chat",
+   "data": {
+    "title": "Day 3/30 · AI at work",
+    "phase": "ask",
+    "prompt": "Play a tough interviewer for a project manager job. One question at a time."
+   }
+  },
+  {
+   "say": "It goes straight for the hard question.",
+   "kind": "chat",
+   "data": {
+    "title": "Day 3/30 · AI at work",
+    "phase": "answer",
+    "prompt": "Play a tough interviewer for a project manager job. One question at a time.",
+    "answer": "Tell me about a project that slipped. What did you do in the first 48 hours?"
+   }
+  },
+  {
+   "say": "Comment prompt for the full one.",
+   "cap": "Comment PROMPT for the full one.",
+   "kind": "cta",
+   "data": {
+    "text": "Comment PROMPT",
+    "button": "Follow"
+   }
+  }
+ ]
+}

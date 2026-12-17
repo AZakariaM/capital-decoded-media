@@ -1,0 +1,36 @@
+{
+ "voice": "af_heart",
+ "speed": 1.1,
+ "style": "chat",
+ "prompt": "Before you answer, ask me 3 short questions that would change your answer. Wait for my replies. Task: [your task]",
+ "scenes": [
+  {
+   "say": "Vague ask? Add this one line first.",
+   "kind": "chat",
+   "data": {
+    "title": "Day 2/30 · AI at work",
+    "phase": "ask",
+    "prompt": "Before you answer, ask me 3 questions. Task: plan my team's offsite."
+   }
+  },
+  {
+   "say": "Now it asks first, so the plan fits.",
+   "kind": "chat",
+   "data": {
+    "title": "Day 2/30 · AI at work",
+    "phase": "answer",
+    "prompt": "Before you answer, ask me 3 questions. Task: plan my team's offsite.",
+    "answer": "1. How many people, what budget?\n2. One day or two?\n3. Goal: strategy, bonding, or both?"
+   }
+  },
+  {
+   "say": "Comment prompt for the full version.",
+   "cap": "Comment PROMPT for the full version.",
+   "kind": "cta",
+   "data": {
+    "text": "Comment PROMPT",
+    "button": "Follow"
+   }
+  }
+ ]
+}
