@@ -12,7 +12,7 @@
 2. [Prompt=Result] Plain English -> Excel formula: "Total sales for West in column C" -> =SUMIFS(C:C,B:B,"West"). Run it ourselves.
 3. [fait : reel-012] [Prompt=Result] "Ask me 5 questions before you answer." Show the real questions Claude asks for a vague task.
 4. [Before/After] PDF/pasted table text -> clean table with columns. Real output.
-5. [Prompt=Result] "Play a tough interviewer for [job]. One question at a time." Show the real first question.
+5. [Prompt=Result] "Play a tough interviewer for [job]. One question at a time." Show the real first question. [fait : reel-015]
 6. [Before/After] Wall-of-text meeting notes -> 3 rows Owner / Task / Date. Real output.
 7. [Grid] "Which AI for which job, 2026": only tools whose feature we verified; label as our picks.
 8. [Prompt=Result] One line that cuts made-up answers: "If you are not sure, say I don't know." Show before/after on a trick question we actually ran.
