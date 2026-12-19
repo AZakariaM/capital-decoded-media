@@ -1,0 +1,16 @@
+{
+ "voice": "am_fenrir",
+ "speed": 1.1,
+ "style": "kinetic",
+ "topic": "NYC MyCity chatbot gave businesses illegal advice (The Markup, 29 Mar 2024; AP, 4 Apr 2024)",
+ "scenes": [
+  {"say": "New York's official chatbot gave illegal advice.", "cap": "NYC's official chatbot gave illegal advice.", "kind": "hook",
+   "data": {"emoji": "🗽", "lines": ["NYC's AI chatbot", "gave illegal advice."], "accent": [false, true]}},
+  {"say": "It said bosses could take workers' tips.", "kind": "compare",
+   "data": {"badLabel": "The bot said", "bad": "Bosses can take workers' tips.", "goodLabel": "The law", "good": "Taking workers' tips is illegal."}},
+  {"say": "The city added a warning label.", "kind": "stamp",
+   "data": {"text": "WARNING", "sub": "NYC, April 2024"}},
+  {"say": "Check A I against the real rule.", "cap": "Check AI against the real rule.", "kind": "cta",
+   "data": {"text": "Check AI against the real rule.", "button": "Follow"}}
+ ]
+}

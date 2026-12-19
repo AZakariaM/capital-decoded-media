@@ -20,3 +20,4 @@
 10. [Prompt=Result] "Rewrite this so a 10-year-old gets it" on a real jargon sentence. [fait : reel-018]
 
 Caption CTA test: "Comment PROMPT and I'll reply with the full prompt." Then reply publicly with it.
+11. [AI Fail] NYC MyCity chatbot told businesses bosses can take workers tips (The Markup 29 Mar 2024, AP 4 Apr 2024). [fait : reel-019]
