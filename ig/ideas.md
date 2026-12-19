@@ -17,6 +17,6 @@
 7. [Grid] "Which AI for which job, 2026": only tools whose feature we verified; label as our picks.
 8. [Prompt=Result] One line that cuts made-up answers: "If you are not sure, say I don't know." Show before/after on a trick question we actually ran.
 9. [AI Fail] Chevrolet dealer chatbot "agreed" to sell a Tahoe for $1 (Dec 2023). Verify with 2 serious outlets before use. [fait : reel-013]
-10. [Prompt=Result] "Rewrite this so a 10-year-old gets it" on a real jargon sentence.
+10. [Prompt=Result] "Rewrite this so a 10-year-old gets it" on a real jargon sentence. [fait : reel-018]
 
 Caption CTA test: "Comment PROMPT and I'll reply with the full prompt." Then reply publicly with it.
