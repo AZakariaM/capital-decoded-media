@@ -1,0 +1,19 @@
+{
+ "voice": "af_heart",
+ "speed": 1.1,
+ "style": "story",
+ "prompt": "Write an Excel formula that turns a messy name in A2, like \"jane DOE\", into proper case (\"Jane Doe\"). Explain it in one line.",
+ "scenes": [
+  {"say": "Sam's client list is a mess.", "kind": "desk",
+   "data": {"time": "9:40 AM", "cells": ["Raw name", "Clean", "jane DOE", "#NAME?"], "mood": "😩"}},
+  {"say": "And the boss wants it by ten.", "cap": "And the boss wants it by 10.", "kind": "notify",
+   "data": {"time": "9:41 AM", "from": "Boss", "text": "Clean client list by 10, please.", "icon": "💬", "cells": ["Raw name", "Clean", "jane DOE", "#NAME?"]}},
+  {"say": "So Sam asks A I for one formula.", "cap": "So Sam asks AI for one formula.", "kind": "chat",
+   "data": {"title": "Day 5/30 · AI at work", "phase": "ask", "prompt": "Excel formula: turn \"jane DOE\" in A2 into \"Jane Doe\"."}},
+  {"say": "One function fixes every name.", "kind": "chat",
+   "data": {"title": "Day 5/30 · AI at work", "phase": "answer", "prompt": "Excel formula: turn \"jane DOE\" in A2 into \"Jane Doe\".", "answer": "`=PROPER(A2)`\nCapitalizes each word and lowercases the rest."}},
+  {"say": "Fill down. Done.", "kind": "win",
+   "data": {"time": "9:42 AM", "cells": ["Raw name", "Clean", "jane DOE", "#NAME?"], "cell": 3, "value": "Jane Doe"}},
+  {"say": "Follow for day six.", "kind": "cta", "data": {"text": "Day 6 tomorrow.", "button": "Follow"}}
+ ]
+}
