@@ -1,0 +1,53 @@
+{
+ "voice": "bm_george",
+ "speed": 1.1,
+ "style": "kinetic",
+ "topic": "McDonald's ends IBM AI drive-thru order test (~100 US restaurants, off by 26 July 2024; AP, NBC, CBS, Fortune, June 2024)",
+ "scenes": [
+  {
+   "say": "McDonald's A I kept adding nuggets.",
+   "cap": "McDonald's AI kept adding nuggets.",
+   "kind": "hook",
+   "data": {
+    "emoji": "🍟",
+    "lines": [
+     "McDonald's AI",
+     "kept adding nuggets."
+    ],
+    "accent": [
+     false,
+     true
+    ]
+   }
+  },
+  {
+   "say": "Tested in about a hundred restaurants.",
+   "cap": "Tested in about 100 restaurants.",
+   "kind": "counter",
+   "data": {
+    "from": 0,
+    "to": 100,
+    "label": "US restaurants",
+    "prefix": "~",
+    "suffix": ""
+   }
+  },
+  {
+   "say": "Then the test ended.",
+   "kind": "stamp",
+   "data": {
+    "text": "ENDED",
+    "sub": "July 2024"
+   }
+  },
+  {
+   "say": "Test A I before customers do.",
+   "cap": "Test AI before customers do.",
+   "kind": "cta",
+   "data": {
+    "text": "Test AI before customers do.",
+    "button": "Follow"
+   }
+  }
+ ]
+}
