@@ -1,0 +1,14 @@
+{
+ "voice": "am_michael",
+ "speed": 1.1,
+ "style": "chat",
+ "prompt": "Write an Excel formula: total of column C where column B says \"West\". Explain it in one line.",
+ "scenes": [
+  {"say": "Need the West total? Stop scrolling. Just ask.", "kind": "chat",
+   "data": {"title": "Day 5/30 · AI at work", "phase": "ask", "prompt": "Excel formula: total of column C where column B says \"West\"."}},
+  {"say": "Plain English in. A working formula out.", "kind": "chat",
+   "data": {"title": "Day 5/30 · AI at work", "phase": "answer", "prompt": "Excel formula: total of column C where column B says \"West\".", "answer": "`=SUMIFS(C:C, B:B, \"West\")`\nAdds every number in C where B is West."}},
+  {"say": "Comment prompt for the full one.", "cap": "Comment PROMPT for the full one.", "kind": "cta",
+   "data": {"text": "Comment PROMPT", "button": "Follow"}}
+ ]
+}
