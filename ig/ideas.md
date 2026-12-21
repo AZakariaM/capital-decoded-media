@@ -24,3 +24,22 @@ Caption CTA test: "Comment PROMPT and I'll reply with the full prompt." Then rep
 12. [Before/After] Excel PROPER: "jane DOE" -> "Jane Doe" (verified on Microsoft support). [fait : reel-020]
 13. [AI Fail] McDonald's ends IBM AI drive-thru test (~100 US restaurants, July 2024; AP/NBC/CBS/Fortune). [fait : reel-022]
 14. [List] 3 Excel formulas that clean a messy list: TRIM, UNIQUE, TEXTSPLIT (Microsoft Support; UNIQUE = Excel 2021+, TEXTSPLIT = Microsoft 365 / Excel 2024 / web). [fait : reel-023]
+
+## v3 ideas (21 Dec 2026)
+### RELATABLE (even days, 20:47) - sketches, the AI fix must be a real answer we ran
+15. [Relatable] "POV: your boss at 5:59 PM: 'quick favor'" -> prompt that turns a vague ask into a 3-line plan + a polite "tomorrow 10 AM" reply.
+16. [Relatable] "Me reading a 40-email thread" vs "me after 1 prompt": thread -> 3 bullets + what I must answer.
+17. [Relatable] "Meeting in 5 min, I haven't read the doc" -> prompt: "5 questions they'll ask me + 1-line answers".
+18. [Relatable] "Typing 'per my last email' 3 times" -> prompt for a firm, friendly follow-up.
+19. [Relatable] "Excel says #N/A, I say a prayer" -> IFERROR/XLOOKUP fix from a plain-English prompt (verify on Microsoft Support).
+20. [Relatable] "Monday 9 AM, 47 unread emails" -> prompt that sorts them into reply now / later / ignore.
+21. [Relatable] "When the client says 'small change'" -> prompt that writes a scope-change reply with a new date.
+22. [Relatable] "Me rewriting the same email 6 times" vs 1 prompt with tone + length.
+23. [Relatable] "Slides due in 1 hour" -> prompt: outline of 6 slides with 1 headline each.
+24. [Relatable] "Translating my manager's 'let's circle back'" -> jargon-to-plain prompt (different example than reel-018).
+### AI FAIL, well-known brands only (odd days, 20:47) - verify with 2 serious outlets before use
+25. [AI Fail] Apple Intelligence notification summaries wrote false headlines; Apple paused news summaries (Jan 2025; BBC complaint, Reuters/AP).
+26. [AI Fail] Google AI Overviews told people to put glue on pizza / eat rocks (May 2024; Google blog post + AP/The Verge).
+27. [AI Fail] Microsoft's Tay chatbot taken offline within a day (March 2016; Microsoft blog + BBC).
+28. [AI Fail] Klarna: CEO said it went too far with AI customer service and rehired humans (2025; Bloomberg/Reuters) - verify exact wording.
+29. [AI Fail] Sports Illustrated published articles under AI-generated author profiles (Nov 2023; Futurism report + AP/CNN on the fallout).
