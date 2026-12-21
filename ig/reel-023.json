@@ -1,0 +1,87 @@
+{
+ "voice": "am_fenrir",
+ "speed": 1.1,
+ "style": "list",
+ "topic": "3 Excel formulas that clean a messy list: TRIM, UNIQUE, TEXTSPLIT (Microsoft Support)",
+ "prompt": "My Excel list in column A has extra spaces, duplicate rows, and names written like \"Doe, Jane\" in one cell. Give me one formula for each fix and say what it does in one line.",
+ "scenes": [
+  {
+   "say": "Save this. Three formulas that clean any messy list.",
+   "cap": "Save this: 3 formulas that clean any messy list.",
+   "kind": "hook",
+   "data": {
+    "emoji": "🧹",
+    "lines": [
+     "Messy list → clean",
+     "in 3 formulas"
+    ],
+    "accent": [
+     false,
+     true
+    ]
+   }
+  },
+  {
+   "say": "One. Trim removes the extra spaces from pasted data.",
+   "cap": "1. TRIM removes the extra spaces from pasted data.",
+   "kind": "type",
+   "data": {
+    "title": "1 · TRIM   (· = space)",
+    "text": "=TRIM(A2)\n\"··Sales···Team·\"\n→ \"Sales Team\""
+   }
+  },
+  {
+   "say": "Two. Unique drops every duplicate, in one go.",
+   "cap": "2. UNIQUE drops every duplicate, in one go.",
+   "kind": "type",
+   "data": {
+    "title": "2 · UNIQUE",
+    "text": "=UNIQUE(A2:A100)\nEach name once.\nNo duplicates."
+   }
+  },
+  {
+   "say": "Three. Text split puts last and first name in two columns.",
+   "cap": "3. TEXTSPLIT puts last and first name in 2 columns.",
+   "kind": "type",
+   "data": {
+    "title": "3 · TEXTSPLIT",
+    "text": "=TEXTSPLIT(A2, \", \")\n\"Doe, Jane\"\n→ Doe | Jane"
+   }
+  },
+  {
+   "say": "Trim. Unique. Text split. Your list is clean.",
+   "cap": "TRIM. UNIQUE. TEXTSPLIT. Your list is clean.",
+   "kind": "list",
+   "data": {
+    "at": [
+     0,
+     1,
+     2
+    ],
+    "items": [
+     {
+      "e": "✂️",
+      "l": "TRIM"
+     },
+     {
+      "e": "🧹",
+      "l": "UNIQUE"
+     },
+     {
+      "e": "🔀",
+      "l": "TEXTSPLIT"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Save it for your next messy file.",
+   "kind": "cta",
+   "data": {
+    "text": "Save it for later",
+    "button": "Follow"
+   },
+   "cap": "Save it for your next messy file."
+  }
+ ]
+}

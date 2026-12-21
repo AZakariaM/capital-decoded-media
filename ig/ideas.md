@@ -23,3 +23,4 @@ Caption CTA test: "Comment PROMPT and I'll reply with the full prompt." Then rep
 11. [AI Fail] NYC MyCity chatbot told businesses bosses can take workers tips (The Markup 29 Mar 2024, AP 4 Apr 2024). [fait : reel-019]
 12. [Before/After] Excel PROPER: "jane DOE" -> "Jane Doe" (verified on Microsoft support). [fait : reel-020]
 13. [AI Fail] McDonald's ends IBM AI drive-thru test (~100 US restaurants, July 2024; AP/NBC/CBS/Fortune). [fait : reel-022]
+14. [List] 3 Excel formulas that clean a messy list: TRIM, UNIQUE, TEXTSPLIT (Microsoft Support; UNIQUE = Excel 2021+, TEXTSPLIT = Microsoft 365 / Excel 2024 / web). [fait : reel-023]
