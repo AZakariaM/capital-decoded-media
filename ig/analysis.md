@@ -1,43 +1,49 @@
-# A/B analysis: voice x style (updated 20 Dec 2026, 23:47 run)
+# Analysis (updated 21 Dec 2026, 20:47 run)
 
-Data: ig/experiments.csv, fresh Windsor pull (cache age 0) on 20 Dec 23:50 UTC.
-Test Reels measured: reel-011 to reel-019 (9 Reels; 019 is ~24 h old). 020-022 count next time.
-All test Reels are normal posts (Trial refused: account below the follower minimum).
+Data: ig/experiments.csv, Windsor pull 21 Dec ~20:50 UTC (cache age 0). Followers: **6** (milestones: 1,000 / 10,000 / 50,000). Posts: 35.
+Only Reels at least 24 h old are counted. reel-022 (McDonald's, ~21 h old) already shows reach 148, avg watch 5.78 s (ratio 0.58), 0 shares: counted next run.
 
-## By voice
-| voice | n | watch_ratio | avg_watch_s | reach | shares |
+## v1 (reel-011 to 022, voice x style test) - frozen
+Measured: 11 Reels (011-021).
+
+### By style
+| style | n | reach | watch_ratio | avg_watch_s | shares | saves |
+|---|---|---|---|---|---|---|
+| kinetic | 3 | 16.3 | 0.52 | 4.61 | 0 | 0 |
+| story | 4 | 7.8 | 0.29 | 2.83 | 0 | 0 |
+| chat | 4 | 7.8 | 0.49 | 3.51 | 0 | 0 |
+
+### By voice
+| voice | n | reach | watch_ratio | avg_watch_s | shares | saves |
+|---|---|---|---|---|---|---|
+| af_heart | 3 | 17.0 | 0.34 | 2.87 | 0 | 0 |
+| am_michael | 3 | 10.7 | 0.46 | 4.14 | 0 | 0 |
+| bm_george | 2 | 7.5 | 0.61 | 5.08 | 0 | 0 |
+| am_fenrir | 3 | 4.3 | 0.34 | 2.67 | 0 | 0 |
+
+### By format
+| format | n | reach | watch_ratio | avg_watch_s | shares | saves |
+|---|---|---|---|---|---|---|
+| ai-fail | 3 | 16.3 | 0.52 | 4.61 | 0 | 0 |
+| before-after | 4 | 7.8 | 0.29 | 2.83 | 0 | 0 |
+| prompt-result | 4 | 7.8 | 0.49 | 3.51 | 0 | 0 |
+
+## v2 (reel-023, 3-formula list) - frozen
+reel-023 (TRIM / UNIQUE / TEXTSPLIT, 16.7 s, am_fenrir): first read after ~7 h: reach 24, avg watch 2.28 s (ratio 0.14), 0 saves, 0 shares. Final numbers next run.
+
+## v3 (reel-024 on)
+Started tonight with reel-024 (relatable sketch "POV: your boss at 5:59 PM", af_heart, chat, 9.95 s). No v3 Reel is 24 h old yet.
+
+| format | n | reach | shares | saves | watch_ratio |
 |---|---|---|---|---|---|
-| bm_george | 2 | 0.61 | 5.08 | 7.5 | 0 |
-| am_michael | 2 | 0.59 | 5.49 | 8.0 | 0 |
-| af_heart | 2 | 0.35 | 2.71 | 23.0 | 0 |
-| am_fenrir | 3 | 0.34 | 2.67 | 4.3 | 0 |
+| list | 0 | - | - | - | - |
+| fail | 0 | - | - | - | - |
+| relatable | 0 | - | - | - | - |
 
-## By style
-| style | n | watch_ratio | avg_watch_s | reach | shares |
-|---|---|---|---|---|---|
-| chat | 3 | 0.59 | 4.20 | 5.0 | 0 |
-| kinetic | 3 | 0.52 | 4.61 | 16.3 | 0 |
-| story | 3 | 0.28 | 2.71 | 8.7 | 0 |
-
-## By combination (1 Reel each)
-| combo | reel | watch_ratio | avg_watch_s | reach |
-|---|---|---|---|---|
-| fenrir + story | 011 | 0.36 | 3.25 | 6 |
-| heart + chat | 012 | 0.36 | 2.38 | 5 |
-| michael + kinetic | 013 | 0.89 | 8.16 | 7 |
-| george + story | 014 | 0.19 | 2.08 | 11 |
-| fenrir + chat | 015 | 0.36 | 2.12 | 6 |
-| heart + kinetic | 016 | 0.35 | 3.03 | 41 |
-| michael + story | 017 | 0.30 | 2.81 | 9 |
-| george + chat | 018 | 1.04 | 8.09 | 4 |
-| fenrir + kinetic | 019 | 0.31 | 2.65 | 1 |
-
-Baseline (old am_adam kinetic Reels 001-010): avg_watch_s ~3.7.
-
-## Findings
-1. Story is last in every way that matters: 3 Reels, all between 0.19 and 0.36 (avg 0.28), and it is also the longest style (9-11 s). This is the first result with 3 Reels per variant.
-2. Chat (0.59) and kinetic (0.52) are close, and each is pulled up by one Reel (018 at 1.04, 013 at 0.89) watched by only 4-7 people. Not a clear winner yet.
-3. Voices: George and Michael lead (~0.6) but only on 2 Reels each, both lifted by those same two outliers. Fenrir (3 Reels) is steady at ~0.34. No voice verdict. Reach (1-41) and zero shares remain the real bottleneck.
+## 3 honest findings
+1. Reach is still the bottleneck: 10 of 11 measured v1 Reels reached 1-16 accounts; only the Google Bard fail (41) stood out, and now McDonald's (148, not yet counted). Both are fails of household-name brands, which supports the v3 hook rule. Small sample: a lead, not proof.
+2. Not one share or save on any of the 35 posts. Those are the v3 target metrics (shares at 20:47, saves at 13:47); nothing to compare yet.
+3. Watch time does not predict reach here: the best ratios (018 at 1.04, 013 at 0.89) reached 4-7 accounts. Voice and style differences (all n <= 3) are too small to call.
 
 ## Decision
-Phase 2 is NOT triggered: no single voice + style leads clearly on >= 3 Reels. Keep the rotation for a second cycle (reel-023 to reel-034) so each voice and each style reaches 3+ Reels. Watch story closely: if it stays under 0.35 after 2 more Reels, propose dropping it or making it shorter (8-9 s).
+Keep plan v3 as written: 13:47 list with a well-known tool in scene 1, 20:47 share slot (odd days household-brand fail, even days relatable sketch). Voices keep rotating; no voice verdict until 3 v3 Reels per voice.
