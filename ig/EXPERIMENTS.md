@@ -15,3 +15,12 @@ Known confounders, logged in the CSV: slot, format, topic, Trial vs normal. Smal
 
 Phase 2 (after reel-022, and only if one variant leads clearly on watch_ratio with >= 3 Reels): 2 of 3 Reels use the leading voice + style, 1 of 3 keeps testing.
 Analysis: ig/analysis.md, rewritten by the 23:47 run every day.
+
+## v2 from 21 Dec 2026 (user approved the new plan)
+Why: 8 days, 6 followers, reach 10-164/day, 0 shares/saves/comments; story style last (watch_ratio 0.28 on 3 Reels).
+- 2 Reels/day instead of 3: 13:47 = LIST Reel (15-25 s, "3 prompts / 3 formulas", save-worthy), 19:47 = SHORT Reel (7-10 s), alternating AI Fail (odd days) and Prompt=Result (even days).
+- Story style dropped. Styles now: list (long), chat (short Prompt=Result), kinetic (short AI Fail).
+- Voices keep rotating: voice = VOICES[(reel - 11) % 4].
+- Hook rule: the first second shows the RESULT (the finished formula, the clean table, the fail), not the problem.
+- Caption: full copy-paste prompt in the caption for list Reels (the user's own Reels with a full prompt in the caption reached 38-61 people vs 5-10 for ours).
+- Main metrics: watch_ratio for short Reels, saves + shares for list Reels, reach for both.
