@@ -1,0 +1,53 @@
+{
+ "voice": "af_heart",
+ "speed": 1.1,
+ "style": "chat",
+ "topic": "Relatable sketch: boss asks a 'quick favor' at 5:59 PM -> AI writes a polite 'tomorrow 10 AM' reply",
+ "prompt": "My boss just asked me at 5:59 PM: \"Quick favor, can you put the Q4 numbers into a short deck?\" Write a short, polite reply that says yes and promises it by 10 AM tomorrow, and ask one question so I build the right thing.",
+ "scenes": [
+  {
+   "say": "P O V. Your boss at five fifty-nine. Quick favor?",
+   "cap": "POV: your boss at 5:59 PM. \"Quick favor?\"",
+   "kind": "hook",
+   "data": {
+    "emoji": "🕕",
+    "lines": [
+     "POV: your boss at 5:59 PM",
+     "\"Quick favor?\""
+    ],
+    "accent": [
+     false,
+     true
+    ]
+   }
+  },
+  {
+   "say": "Don't panic. Ask A I to write the reply for you.",
+   "cap": "Don't panic. Ask AI to write the reply for you.",
+   "kind": "chat",
+   "data": {
+    "title": "Day 6/30 · AI at work",
+    "phase": "ask",
+    "prompt": "Boss asked at 5:59 PM for a quick Q4 deck. Polite yes, by 10 AM tomorrow."
+   }
+  },
+  {
+   "say": "A polite yes. For tomorrow morning.",
+   "kind": "chat",
+   "data": {
+    "title": "Day 6/30 · AI at work",
+    "phase": "answer",
+    "prompt": "Boss asked at 5:59 PM for a quick Q4 deck. Polite yes, by 10 AM tomorrow.",
+    "answer": "Happy to help! You'll have the Q4 deck by 10 AM tomorrow. Any numbers you want up front?"
+   }
+  },
+  {
+   "say": "Send this to a coworker.",
+   "kind": "cta",
+   "data": {
+    "text": "Send this to a coworker",
+    "button": "Follow"
+   }
+  }
+ ]
+}

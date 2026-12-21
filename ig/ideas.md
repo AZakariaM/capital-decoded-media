@@ -27,7 +27,7 @@ Caption CTA test: "Comment PROMPT and I'll reply with the full prompt." Then rep
 
 ## v3 ideas (21 Dec 2026)
 ### RELATABLE (even days, 20:47) - sketches, the AI fix must be a real answer we ran
-15. [Relatable] "POV: your boss at 5:59 PM: 'quick favor'" -> prompt that turns a vague ask into a 3-line plan + a polite "tomorrow 10 AM" reply.
+15. [fait : reel-024] [Relatable] "POV: your boss at 5:59 PM: 'quick favor'" -> prompt that turns a vague ask into a 3-line plan + a polite "tomorrow 10 AM" reply.
 16. [Relatable] "Me reading a 40-email thread" vs "me after 1 prompt": thread -> 3 bullets + what I must answer.
 17. [Relatable] "Meeting in 5 min, I haven't read the doc" -> prompt: "5 questions they'll ask me + 1-line answers".
 18. [Relatable] "Typing 'per my last email' 3 times" -> prompt for a firm, friendly follow-up.
