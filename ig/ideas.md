@@ -43,3 +43,4 @@ Caption CTA test: "Comment PROMPT and I'll reply with the full prompt." Then rep
 27. [AI Fail] Microsoft's Tay chatbot taken offline within a day (March 2016; Microsoft blog + BBC).
 28. [AI Fail] Klarna: CEO said it went too far with AI customer service and rehired humans (2025; Bloomberg/Reuters) - verify exact wording.
 29. [AI Fail] Sports Illustrated published articles under AI-generated author profiles (Nov 2023; Futurism report + AP/CNN on the fallout).
+30. [List] 3 AI prompts for emails you hate writing: decline a meeting, follow up after no reply, say no to extra work (prompts run by Claude; works in any chatbot). [fait : reel-025]

@@ -1,0 +1,92 @@
+{
+ "voice": "am_michael",
+ "speed": 1.1,
+ "style": "list",
+ "topic": "3 AI prompts for the emails you hate writing (decline a meeting, follow up, say no to extra work); works in ChatGPT, Claude, Gemini",
+ "prompt": "1. Decline a meeting: \"Write a 2-sentence reply that politely declines this meeting and offers a written update instead. Meeting: [paste invite]\"\n2. No reply after a week: \"Write a short, friendly follow-up to an email that got no reply for a week. Ask for a clear yes or no by Friday. Original email: [paste]\"\n3. Say no to extra work: \"Politely say no to this extra task for this week, give one reason, and suggest a later date. Request: [paste]\"",
+ "scenes": [
+  {
+   "say": "Save this. Three A I prompts for emails you hate writing.",
+   "cap": "Save this: 3 AI prompts for emails you hate writing.",
+   "kind": "hook",
+   "data": {
+    "emoji": "📧",
+    "lines": [
+     "3 AI prompts for",
+     "emails you hate writing"
+    ],
+    "accent": [
+     false,
+     true
+    ]
+   }
+  },
+  {
+   "say": "One. Decline a meeting nicely, and offer an update.",
+   "cap": "1. Decline a meeting nicely, and offer an update.",
+   "kind": "chat",
+   "data": {
+    "title": "Day 7/30 · AI at work",
+    "phase": "answer",
+    "prompt": "Politely decline this meeting in 2 sentences. Offer a written update instead.",
+    "answer": "Thanks for the invite! I can't make this one, but I'll send a short written update by Thursday."
+   }
+  },
+  {
+   "say": "Two. Nobody replied for a whole week.",
+   "cap": "2. Nobody replied for a whole week.",
+   "kind": "chat",
+   "data": {
+    "title": "Day 7/30 · AI at work",
+    "phase": "answer",
+    "prompt": "Friendly follow-up, no reply for a week. Ask for a yes or no by Friday.",
+    "answer": "Hi! Just bumping this up. Can you confirm yes or no by Friday so I can move forward?"
+   }
+  },
+  {
+   "say": "Three. Say no to extra work, without the guilt.",
+   "cap": "3. Say no to extra work, without the guilt.",
+   "kind": "chat",
+   "data": {
+    "title": "Day 7/30 · AI at work",
+    "phase": "answer",
+    "prompt": "Politely say no to an extra task this week. One reason, suggest a later date.",
+    "answer": "I'd like to help, but my week is full with the launch. Could we look at this next Tuesday?"
+   }
+  },
+  {
+   "say": "Works in Chat G P T, Claude or Gemini.",
+   "cap": "Works in ChatGPT, Claude or Gemini.",
+   "kind": "list",
+   "data": {
+    "at": [
+     0,
+     1,
+     2
+    ],
+    "items": [
+     {
+      "e": "🙅",
+      "l": "Decline"
+     },
+     {
+      "e": "🔔",
+      "l": "Follow up"
+     },
+     {
+      "e": "🛑",
+      "l": "Say no"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Save it for your next inbox.",
+   "kind": "cta",
+   "data": {
+    "text": "Save it for later",
+    "button": "Follow"
+   }
+  }
+ ]
+}
