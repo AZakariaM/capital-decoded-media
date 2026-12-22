@@ -1,0 +1,52 @@
+{
+ "voice": "bm_george",
+ "speed": 1.1,
+ "style": "kinetic",
+ "topic": "Apple Intelligence notification summaries produced false news alerts; after BBC complaints Apple paused news summaries in iOS 18.3 beta (Jan 2025; TechCrunch, Engadget, AP/ABC7, NBC)",
+ "scenes": [
+  {
+   "say": "Apple's A I faked news alerts.",
+   "cap": "Apple's AI faked news alerts.",
+   "kind": "hook",
+   "data": {
+    "emoji": "🍎",
+    "lines": [
+     "Apple's AI wrote",
+     "fake news alerts"
+    ],
+    "accent": [
+     false,
+     true
+    ]
+   }
+  },
+  {
+   "say": "It invented a BBC headline.",
+   "cap": "It invented a BBC headline.",
+   "kind": "compare",
+   "data": {
+    "badLabel": "AI summary",
+    "bad": "A headline about a story that never happened.",
+    "goodLabel": "The truth",
+    "good": "The BBC never reported it."
+   }
+  },
+  {
+   "say": "Apple paused it in January.",
+   "cap": "Apple paused it in January 2025.",
+   "kind": "stamp",
+   "data": {
+    "text": "PAUSED",
+    "sub": "Apple, Jan 2025"
+   }
+  },
+  {
+   "say": "Send this to a coworker.",
+   "kind": "cta",
+   "data": {
+    "text": "Read the source, not the summary",
+    "button": "Follow"
+   }
+  }
+ ]
+}

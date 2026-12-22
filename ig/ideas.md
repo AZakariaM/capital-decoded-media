@@ -38,7 +38,7 @@ Caption CTA test: "Comment PROMPT and I'll reply with the full prompt." Then rep
 23. [Relatable] "Slides due in 1 hour" -> prompt: outline of 6 slides with 1 headline each.
 24. [Relatable] "Translating my manager's 'let's circle back'" -> jargon-to-plain prompt (different example than reel-018).
 ### AI FAIL, well-known brands only (odd days, 20:47) - verify with 2 serious outlets before use
-25. [AI Fail] Apple Intelligence notification summaries wrote false headlines; Apple paused news summaries (Jan 2025; BBC complaint, Reuters/AP).
+25. [fait : reel-026] [AI Fail] Apple Intelligence notification summaries wrote false headlines; Apple paused news summaries (Jan 2025; BBC complaint, Reuters/AP).
 26. [AI Fail] Google AI Overviews told people to put glue on pizza / eat rocks (May 2024; Google blog post + AP/The Verge).
 27. [AI Fail] Microsoft's Tay chatbot taken offline within a day (March 2016; Microsoft blog + BBC).
 28. [AI Fail] Klarna: CEO said it went too far with AI customer service and rehired humans (2025; Bloomberg/Reuters) - verify exact wording.
