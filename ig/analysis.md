@@ -1,7 +1,7 @@
-# Analysis (updated 22 Dec 2026, 20:47 run)
+# Analysis (updated 23 Dec 2026, 20:47 run)
 
-Data: ig/experiments.csv, Windsor pull 22 Dec ~20:50 UTC. Followers: **7** (+1 since 21 Dec; milestones 1,000 / 10,000 / 50,000). Posts: 37.
-Only Reels at least 24 h old are counted.
+Data: ig/experiments.csv, Windsor pull 23 Dec ~20:50 UTC. Followers: **8** (milestones 1,000 / 10,000 / 50,000). Posts: 39.
+Account reach per day (Windsor): 18 Dec 122 · 19 Dec 49 · 20 Dec 164 · 21 Dec 34 · **22 Dec 5**.
 
 ## v1 (reel-011 to 022, voice x style test) - frozen
 Measured: 12 Reels.
@@ -31,22 +31,25 @@ Measured: 12 Reels.
 ## v2 (reel-023) - frozen
 reel-023, 3 Excel cleanup formulas (list, 16.7 s, am_fenrir): reach 30, avg watch 2.54 s (ratio 0.15), 0 saves, 0 shares.
 
-## v3 (reel-024 on)
-No v3 Reel is 24 h old with fresh data yet. Early reads (not counted):
-- reel-024 relatable "POV: your boss at 5:59 PM" (~24 h): Windsor shows reach 1, 1 view. Likely a cache lag; re-measure next run.
-- reel-025 list "3 AI prompts for emails you hate writing" (~7 h): reach 3.
-- reel-026 fail "Apple's AI faked news alerts" (Apple Intelligence, Jan 2025): published tonight.
+## v3 (reel-024 on, measured >= 24 h)
+| format | n | reach | shares | saves | watch_ratio | avg_watch_s |
+|---|---|---|---|---|---|---|
+| list | 1 | 4.0 | 0 | 0 | 0.08 | 1.42 |
+| fail | 1 | 2.0 | 0 | 0 | 0.36 | 3.43 |
+| relatable | 1 | 1.0 | 0 | 0 | 1.18 | 11.78 |
 
-| format | n (>= 24 h) | reach | shares | saves | watch_ratio |
-|---|---|---|---|---|---|
-| list | 0 | - | - | - | - |
-| fail | 0 | - | - | - | - |
-| relatable | 0 | - | - | - | - |
+| voice | n | reach | watch_ratio |
+|---|---|---|---|
+| af_heart | 1 | 1.0 | 1.18 |
+| am_michael | 1 | 4.0 | 0.08 |
+| bm_george | 1 | 2.0 | 0.36 |
+
+Not counted yet: reel-027 list "Meeting in 5 min" (reach 3 after 7 h), reel-028 relatable "40-email thread" (tonight).
 
 ## 3 honest findings
-1. Fails of household-name brands are the only Reels that reach beyond 16 accounts (McDonald's 149, Google Bard 41). The two list Reels so far reached 30 and 3 (early). One more fail (Apple) tonight tests whether this holds.
-2. Still 0 shares and 0 saves across all 37 posts, including the first two v3 Reels. Lists are not being saved yet; reel-023 held viewers only 15% of its length.
-3. reel-024 showing reach 1 after a day is unusual even for this account; it may be Windsor's cache or a real non-distribution. No conclusion until the next pull.
+1. Distribution collapsed: daily account reach fell from 164 (20 Dec) to 5 (22 Dec), and every v3 Reel reached 1-4 accounts. Even the Apple fail, the format that worked best before, reached 2. So the drop is account-wide, not a v3 format effect. n = 1 per format: no verdict on v3 formats.
+2. Still 0 shares and 0 saves on all 39 posts.
+3. Likely causes (unproven): 2 Reels a day from an 8-follower account with almost no engagement, near-identical templates, and the "AI info" label. Instagram usually tests a new post on a small group first; with no likes/shares there, it stops.
 
 ## Decision
-Keep plan v3. If the Apple fail also passes 40 reach and lists stay under 30 after 3 Reels, propose moving the 13:47 slot toward short brand-led tips (7-10 s) instead of 15-25 s lists.
+Keep publishing (no format change on 1 Reel per format), but flag to the user: the 15 min/day of manual engagement (commenting on other AI/work accounts, answering comments) is now the main lever, plus TikTok cross-posting. If reach stays under 10 for 3 more days, propose 1 Reel a day with more varied visuals.
