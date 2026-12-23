@@ -1,0 +1,92 @@
+{
+ "voice": "am_fenrir",
+ "speed": 1.1,
+ "style": "list",
+ "topic": "Meeting in 5 min and you haven't read the doc: 3 AI prompts (summary, likely questions, 30-second opening); example doc: Q1 plan",
+ "prompt": "1. Summary: \"Summarize this document in 3 bullets I can say out loud. Doc: [paste]\"\n2. Their questions: \"List the 3 questions people will most likely ask me about this doc. Doc: [paste]\"\n3. Your opening: \"Write a 30-second opening I can say at the start of the meeting about this doc. Doc: [paste]\"",
+ "scenes": [
+  {
+   "say": "Meeting in five minutes. You haven't read the doc.",
+   "cap": "Meeting in 5 min. You haven't read the doc.",
+   "kind": "hook",
+   "data": {
+    "emoji": "⏰",
+    "lines": [
+     "Meeting in 5 min",
+     "3 AI prompts to be ready"
+    ],
+    "accent": [
+     false,
+     true
+    ]
+   }
+  },
+  {
+   "say": "One. Paste the doc. Get it in three bullets you can say.",
+   "cap": "1. Paste the doc. Get it in 3 bullets you can say.",
+   "kind": "chat",
+   "data": {
+    "title": "Day 8/30 · AI at work",
+    "phase": "answer",
+    "prompt": "Summarize this doc in 3 bullets I can say out loud. Doc: Q1 plan",
+    "answer": "• App launch in March\n• Budget: $40k\n• Hiring 2 developers"
+   }
+  },
+  {
+   "say": "Two. Know their questions before they even ask them.",
+   "cap": "2. Know their questions before they even ask them.",
+   "kind": "chat",
+   "data": {
+    "title": "Day 8/30 · AI at work",
+    "phase": "answer",
+    "prompt": "List the 3 questions people will most likely ask me about this doc.",
+    "answer": "Why March? Is $40k enough? When do the 2 devs start?"
+   }
+  },
+  {
+   "say": "Three. Open the meeting like you prepared all week.",
+   "cap": "3. Open the meeting like you prepared all week.",
+   "kind": "chat",
+   "data": {
+    "title": "Day 8/30 · AI at work",
+    "phase": "answer",
+    "prompt": "Write a 30-second opening for this meeting about the doc.",
+    "answer": "Quick version: we launch in March, on a $40k budget, with 2 new devs. Here's why."
+   }
+  },
+  {
+   "say": "Summary. Their questions. Your opening. Ready in five minutes.",
+   "cap": "Summary. Their questions. Your opening. Ready in 5 minutes.",
+   "kind": "list",
+   "data": {
+    "at": [
+     0,
+     1,
+     2
+    ],
+    "items": [
+     {
+      "e": "📝",
+      "l": "Summary"
+     },
+     {
+      "e": "❓",
+      "l": "Their questions"
+     },
+     {
+      "e": "🎤",
+      "l": "Your opening"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Save it for your next meeting.",
+   "kind": "cta",
+   "data": {
+    "text": "Save it for later",
+    "button": "Follow"
+   }
+  }
+ ]
+}
