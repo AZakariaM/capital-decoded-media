@@ -1,0 +1,54 @@
+{
+ "voice": "af_heart",
+ "speed": 1.1,
+ "style": "chat",
+ "topic": "Relatable sketch: 'Me opening a 40-email thread' -> prompt gives 3 bullets + what I must answer (example thread: launch date moved)",
+ "prompt": "Summarize this email thread in 3 bullets, then tell me in one line what I personally need to answer or do, and by when. Thread: [paste]",
+ "scenes": [
+  {
+   "say": "Me, opening a forty email thread.",
+   "cap": "Me, opening a 40-email thread.",
+   "kind": "hook",
+   "data": {
+    "emoji": "📨",
+    "lines": [
+     "Me opening a",
+     "40-email thread"
+    ],
+    "accent": [
+     false,
+     true
+    ]
+   }
+  },
+  {
+   "say": "Don't read it. Paste it and ask one question.",
+   "kind": "chat",
+   "data": {
+    "title": "Day 8/30 · AI at work",
+    "phase": "ask",
+    "prompt": "Summarize this thread in 3 bullets. Then: what do I need to do, by when?"
+   },
+   "cap": "Don't read it. Paste it and ask one question."
+  },
+  {
+   "say": "Three bullets, and the one thing you have to do.",
+   "kind": "chat",
+   "data": {
+    "title": "Day 8/30 · AI at work",
+    "phase": "answer",
+    "prompt": "Summarize this thread in 3 bullets. Then: what do I need to do, by when?",
+    "answer": "• Launch moved to May 12\n• Design needs 1 more week\n• Budget unchanged\nYou: approve the new date by Friday."
+   },
+   "cap": "3 bullets, and the one thing you have to do."
+  },
+  {
+   "say": "Send this to a coworker.",
+   "kind": "cta",
+   "data": {
+    "text": "Send this to a coworker",
+    "button": "Follow"
+   }
+  }
+ ]
+}
