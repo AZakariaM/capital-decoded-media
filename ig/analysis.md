@@ -51,7 +51,7 @@ Posts not made by this task (user or another tool, not analysed): Andon FM radio
 ## 3 honest findings
 1. Excel is the only topic that still gets distribution: reel-023 (30) and reel-029 (26 in 7 h) vs 1-4 for every other v3 Reel. n = 2, but it matches v1 (Excel Reels were the steadiest).
 2. Still 0 shares and 0 saves on every post. Avg watch stays ~1-3 s: people leave before scene 2.
-3. Formats: 2 Reels per format measured, all 1-4 reach, so no verdict on list vs fail vs relatable yet (rule: >= 3 per variant).
+3. Formats: 1-2 Reels per format measured, all 1-4 reach, so no verdict on list vs fail vs relatable yet (rule: >= 3 per variant).
 
 ## Decision
 Keep v3, but at 13:47 favour Excel (formulas named in scene 1) while it keeps outperforming. Re-check after reel-031/033: if Excel lists stay above 20 and others below 5, propose to the user making Excel the core 13:47 topic.
