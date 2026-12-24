@@ -1,7 +1,7 @@
-# Analysis (updated 23 Dec 2026, 20:47 run)
+# Analysis (updated 24 Dec 2026, 20:47 run)
 
-Data: ig/experiments.csv, Windsor pull 23 Dec ~20:50 UTC. Followers: **8** (milestones 1,000 / 10,000 / 50,000). Posts: 39.
-Account reach per day (Windsor): 18 Dec 122 · 19 Dec 49 · 20 Dec 164 · 21 Dec 34 · **22 Dec 5**.
+Data: ig/experiments.csv, Windsor pull 24 Dec ~20:50 UTC. Followers: **7** (milestones 1,000 / 10,000 / 50,000). 
+Account reach per day (Windsor): 20 Dec 164 · 21 Dec 34 · 22 Dec 5 · **23 Dec 6**.
 
 ## v1 (reel-011 to 022, voice x style test) - frozen
 Measured: 12 Reels.
@@ -34,22 +34,24 @@ reel-023, 3 Excel cleanup formulas (list, 16.7 s, am_fenrir): reach 30, avg watc
 ## v3 (reel-024 on, measured >= 24 h)
 | format | n | reach | shares | saves | watch_ratio | avg_watch_s |
 |---|---|---|---|---|---|---|
-| list | 1 | 4.0 | 0 | 0 | 0.08 | 1.42 |
+| list | 2 | 3.5 | 0 | 0 | 0.12 | 1.94 |
 | fail | 1 | 2.0 | 0 | 0 | 0.36 | 3.43 |
-| relatable | 1 | 1.0 | 0 | 0 | 1.18 | 11.78 |
+| relatable | 2 | 2.5 | 0 | 0 | 0.63 | 6.23 |
 
 | voice | n | reach | watch_ratio |
 |---|---|---|---|
-| af_heart | 1 | 1.0 | 1.18 |
+| af_heart | 2 | 2.5 | 0.63 |
+| am_fenrir | 1 | 3.0 | 0.16 |
 | am_michael | 1 | 4.0 | 0.08 |
 | bm_george | 1 | 2.0 | 0.36 |
 
-Not counted yet: reel-027 list "Meeting in 5 min" (reach 3 after 7 h), reel-028 relatable "40-email thread" (tonight).
+Early reads (< 24 h, not in the tables): reel-029 list "Excel says #N/A? 3 fixes" reach 26 / 37 views after 7 h, the best v3 Reel so far; reel-030 fail "Google AI: glue on pizza" (tonight).
+Posts not made by this task (user or another tool, not analysed): Andon FM radio (reach 10), "OpenAI Skydive" x2 (33 and 2), Notion briefing (1).
 
 ## 3 honest findings
-1. Distribution collapsed: daily account reach fell from 164 (20 Dec) to 5 (22 Dec), and every v3 Reel reached 1-4 accounts. Even the Apple fail, the format that worked best before, reached 2. So the drop is account-wide, not a v3 format effect. n = 1 per format: no verdict on v3 formats.
-2. Still 0 shares and 0 saves on all 39 posts.
-3. Likely causes (unproven): 2 Reels a day from an 8-follower account with almost no engagement, near-identical templates, and the "AI info" label. Instagram usually tests a new post on a small group first; with no likes/shares there, it stops.
+1. Excel is the only topic that still gets distribution: reel-023 (30) and reel-029 (26 in 7 h) vs 1-4 for every other v3 Reel. n = 2, but it matches v1 (Excel Reels were the steadiest).
+2. Still 0 shares and 0 saves on every post. Avg watch stays ~1-3 s: people leave before scene 2.
+3. Formats: 2 Reels per format measured, all 1-4 reach, so no verdict on list vs fail vs relatable yet (rule: >= 3 per variant).
 
 ## Decision
-Keep publishing (no format change on 1 Reel per format), but flag to the user: the 15 min/day of manual engagement (commenting on other AI/work accounts, answering comments) is now the main lever, plus TikTok cross-posting. If reach stays under 10 for 3 more days, propose 1 Reel a day with more varied visuals.
+Keep v3, but at 13:47 favour Excel (formulas named in scene 1) while it keeps outperforming. Re-check after reel-031/033: if Excel lists stay above 20 and others below 5, propose to the user making Excel the core 13:47 topic.

@@ -1,0 +1,52 @@
+{
+ "voice": "bm_george",
+ "speed": 1.1,
+ "style": "kinetic",
+ "topic": "Google AI Overviews told users to add glue to pizza sauce (from an old Reddit joke) and to eat rocks (from satire), May 2024; Google blog 'About last week' (30 May 2024) admitted it misread satire and added restrictions (Engadget, The Register)",
+ "scenes": [
+  {
+   "say": "Google's A I: put glue on pizza.",
+   "cap": "Google's AI: put glue on pizza.",
+   "kind": "hook",
+   "data": {
+    "emoji": "🍕",
+    "lines": [
+     "Google's AI said:",
+     "put glue on pizza"
+    ],
+    "accent": [
+     false,
+     true
+    ]
+   }
+  },
+  {
+   "say": "The source? An old Reddit joke.",
+   "cap": "The source? An old Reddit joke.",
+   "kind": "compare",
+   "data": {
+    "badLabel": "AI Overview",
+    "bad": "Add glue so the cheese sticks.",
+    "goodLabel": "The source",
+    "good": "A joke on Reddit."
+   }
+  },
+  {
+   "say": "Google added limits in May.",
+   "cap": "Google added limits in May 2024.",
+   "kind": "stamp",
+   "data": {
+    "text": "LIMITED",
+    "sub": "Google, May 2024"
+   }
+  },
+  {
+   "say": "Check the source first.",
+   "kind": "cta",
+   "data": {
+    "text": "Check the source first",
+    "button": "Follow"
+   }
+  }
+ ]
+}
