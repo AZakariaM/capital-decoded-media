@@ -1,0 +1,21 @@
+{
+ "voice": "am_michael",
+ "speed": 1.1,
+ "style": "list",
+ "topic": "3 Excel fixes for #N/A in lookups: IFNA around VLOOKUP, XLOOKUP if_not_found, TRIM the lookup value (Microsoft Support)",
+ "prompt": "My Excel VLOOKUP in column B returns #N/A for some rows. Give me 3 fixes: one to show \"Not found\" instead, one with XLOOKUP, and one for when the values look the same but don't match. One formula and one line each.",
+ "scenes": [
+  {"say": "Excel says hash N A. Here are three fixes.", "cap": "Excel says #N/A? Here are 3 fixes.", "kind": "hook",
+   "data": {"emoji": "📊", "lines": ["Excel: #N/A", "3 fixes, save this"], "accent": [false, true]}},
+  {"say": "One. Wrap your lookup in if N A, and show Not found instead.", "cap": "1. Wrap your lookup in IFNA and show \"Not found\" instead.", "kind": "type",
+   "data": {"title": "1 · IFNA", "text": "=IFNA(VLOOKUP(A2,D:E,2,0),\n\"Not found\")\n#N/A → Not found"}},
+  {"say": "Two. X lookup has a built in Not found input.", "cap": "2. XLOOKUP has a built-in \"Not found\" input.", "kind": "type",
+   "data": {"title": "2 · XLOOKUP", "text": "=XLOOKUP(A2,D:D,E:E,\n\"Not found\")\n4th input = what to show"}},
+  {"say": "Three. Looks the same, but won't match? Trim the hidden spaces.", "cap": "3. Looks the same but won't match? TRIM the hidden spaces.", "kind": "type",
+   "data": {"title": "3 · TRIM   (· = space)", "text": "\"Acme·\" ≠ \"Acme\"\n=XLOOKUP(TRIM(A2),\nD:D,E:E)"}},
+  {"say": "If N A. X lookup. Trim. No more hash N A.", "cap": "IFNA. XLOOKUP. TRIM. No more #N/A.", "kind": "list",
+   "data": {"at": [0, 1, 2], "items": [{"e": "🛟", "l": "IFNA"}, {"e": "🔎", "l": "XLOOKUP"}, {"e": "✂️", "l": "TRIM"}]}},
+  {"say": "Save it for your next spreadsheet.", "kind": "cta",
+   "data": {"text": "Save it for later", "button": "Follow"}}
+ ]
+}

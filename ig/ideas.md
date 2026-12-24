@@ -31,7 +31,7 @@ Caption CTA test: "Comment PROMPT and I'll reply with the full prompt." Then rep
 16. [fait : reel-028] [Relatable] "Me reading a 40-email thread" vs "me after 1 prompt": thread -> 3 bullets + what I must answer.
 17. [fait : reel-027, en liste] [Relatable] "Meeting in 5 min, I haven't read the doc" -> prompt: "5 questions they'll ask me + 1-line answers".
 18. [Relatable] "Typing 'per my last email' 3 times" -> prompt for a firm, friendly follow-up.
-19. [Relatable] "Excel says #N/A, I say a prayer" -> IFERROR/XLOOKUP fix from a plain-English prompt (verify on Microsoft Support).
+19. [fait : reel-029, en liste] [Relatable] "Excel says #N/A, I say a prayer" -> IFERROR/XLOOKUP fix from a plain-English prompt (verify on Microsoft Support).
 20. [Relatable] "Monday 9 AM, 47 unread emails" -> prompt that sorts them into reply now / later / ignore.
 21. [Relatable] "When the client says 'small change'" -> prompt that writes a scope-change reply with a new date.
 22. [Relatable] "Me rewriting the same email 6 times" vs 1 prompt with tone + length.
