@@ -44,3 +44,4 @@ Caption CTA test: "Comment PROMPT and I'll reply with the full prompt." Then rep
 28. [AI Fail] Klarna: CEO said it went too far with AI customer service and rehired humans (2025; Bloomberg/Reuters) - verify exact wording.
 29. [AI Fail] Sports Illustrated published articles under AI-generated author profiles (Nov 2023; Futurism report + AP/CNN on the fallout).
 30. [List] 3 AI prompts for emails you hate writing: decline a meeting, follow up after no reply, say no to extra work (prompts run by Claude; works in any chatbot). [fait : reel-025]
+31. [List] Excel deadlines: EDATE (+3 months), EOMONTH (last day of month), WORKDAY (+10 working days). Example 1/15/2026 -> 4/15, 1/31, 1/29. [fait : reel-031]

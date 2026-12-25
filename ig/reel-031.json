@@ -1,0 +1,86 @@
+{
+ "voice": "am_fenrir",
+ "speed": 1.1,
+ "style": "list",
+ "topic": "3 Excel date formulas for deadlines: EDATE (+3 months), EOMONTH (last day of month), WORKDAY (+10 working days, skips weekends); example start 1/15/2026 (Microsoft Support)",
+ "prompt": "In Excel, A2 has a start date. Give me 3 formulas: the date 3 months later, the last day of that month, and the date 10 working days later. One formula and one line each.",
+ "scenes": [
+  {
+   "say": "Excel deadlines? Three date formulas. Save this.",
+   "cap": "Excel deadlines? 3 date formulas. Save this.",
+   "kind": "hook",
+   "data": {
+    "emoji": "📅",
+    "lines": [
+     "Excel deadlines",
+     "3 date formulas"
+    ],
+    "accent": [
+     false,
+     true
+    ]
+   }
+  },
+  {
+   "say": "One. Edate adds months. Three months later, done.",
+   "cap": "1. EDATE adds months. 3 months later, done.",
+   "kind": "type",
+   "data": {
+    "title": "1 · EDATE",
+    "text": "A2 = 1/15/2026\n=EDATE(A2,3)\n→ 4/15/2026"
+   }
+  },
+  {
+   "say": "Two. E O month gives you the last day of the month.",
+   "cap": "2. EOMONTH gives you the last day of the month.",
+   "kind": "type",
+   "data": {
+    "title": "2 · EOMONTH",
+    "text": "A2 = 1/15/2026\n=EOMONTH(A2,0)\n→ 1/31/2026"
+   }
+  },
+  {
+   "say": "Three. Workday counts working days and skips weekends.",
+   "cap": "3. WORKDAY counts working days and skips weekends.",
+   "kind": "type",
+   "data": {
+    "title": "3 · WORKDAY",
+    "text": "A2 = 1/15/2026\n=WORKDAY(A2,10)\n→ 1/29/2026"
+   }
+  },
+  {
+   "say": "Edate. E O month. Workday. Deadlines sorted.",
+   "cap": "EDATE. EOMONTH. WORKDAY. Deadlines sorted.",
+   "kind": "list",
+   "data": {
+    "at": [
+     0,
+     1,
+     2
+    ],
+    "items": [
+     {
+      "e": "➕",
+      "l": "EDATE"
+     },
+     {
+      "e": "🗓️",
+      "l": "EOMONTH"
+     },
+     {
+      "e": "💼",
+      "l": "WORKDAY"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Save it for your next big deadline.",
+   "kind": "cta",
+   "data": {
+    "text": "Save it for later",
+    "button": "Follow"
+   }
+  }
+ ]
+}
